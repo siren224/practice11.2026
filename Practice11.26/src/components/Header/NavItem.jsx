@@ -6,4 +6,4 @@ function NavItem({ label, path }) {
     );
 }
 
-export default NavItems;
+export default NavItem;
