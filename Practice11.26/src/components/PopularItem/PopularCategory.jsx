@@ -1,4 +1,5 @@
 import ProductCategory from "./ProductCategory";
+import { Link } from "react-router-dom";
 
 const category = [
   { id: 1, name: "Электроника", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwrGEwzGTuZrT45NyJeHWQi--dCROG5F6v4ekd0jVmYQ&s=10" },
@@ -9,7 +10,7 @@ const category = [
 
 function PopularCategory() {
     return (
-        <section className="max-w-7xl
+        <section className="max-w-6xl
             mx-auto 
             px-4 py-10">
             <div className="flex 
@@ -28,11 +29,11 @@ function PopularCategory() {
                         Популярные категории
                     </h2>
                 </div>
-                <a href="#" className="text-sm 
+                <Link to="/catalog" className="text-sm 
                     text-gray-500 
                     hover:text-black">
                     Весь католог
-                </a>
+                </Link>
             </div>
             <div className="grid 
                 grid-cols-2 

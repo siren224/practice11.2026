@@ -1,6 +1,7 @@
 import Hero from "../Hero/Hero.jsx";
 import PopularCategory from "../PopularItem/PopularCategory.jsx";
 import PopularItems from "../PopularItem/PopularItems.jsx";
+import Advantages from "../Advantages/Advantages.jsx";
 
 function HomePage() {
     return (
@@ -8,8 +9,9 @@ function HomePage() {
             <Hero />
             <PopularCategory />
             <PopularItems />
+            <Advantages />
         </div>
     );
-}  
+}
 
 export default HomePage;

@@ -1,4 +1,4 @@
-function ProductCategory( {id, image, name}) {
+function ProductCategory ( {id, image, name}) {
     return (
         <div key={id}
                         className="group

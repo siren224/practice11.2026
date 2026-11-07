@@ -2,16 +2,16 @@ import ProductItem from "./ProductItem";
 import {useRef} from "react";
 
 const products = [
-  { id: 1, name: "Ботинки", price: 50, image: "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg" },
-  { id: 2, name: "Мышь Игровая блади", price: 20, image: "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg" },
-  { id: 3, name: "Мышь", price: 5, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10" },
-  { id: 4, name: "Вертолет", price: 45000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10" },
-  { id: 5, name: "Банная Печь", price: 499, image: "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"},
-  { id: 6, name: "Ботинки", price: 50, image: "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg" },
-  { id: 7, name: "Мышь Игровая блади", price: 20, image: "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg" },
-  { id: 8, name: "Мышь", price: 5, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10" },
-  { id: 9, name: "Вертолет", price: 45000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10" },
-  { id: 10, name: "Банная Печь", price: 499, image: "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"}
+  { id: 1, name: "Ботинки", price: 50, category: "Спорт", image: "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg" },
+  { id: 2, name: "Мышь Игровая блади", category: "Спорт", price: 20, image: "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg" },
+  { id: 3, name: "Мышь", price: 5, category: "Спорт", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10" },
+  { id: 4, name: "Вертолет", price: 4500, category: "Спорт", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10" },
+  { id: 5, name: "Банная Печь", price: 499, category: "Спорт", image: "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"},
+  { id: 6, name: "Ботинки", price: 50, category: "Спорт", image: "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg" },
+  { id: 7, name: "Мышь Игровая блади", category: "Спорт", price: 20, image: "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg" },
+  { id: 8, name: "Мышь", price: 5, category: "Спорт", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10" },
+  { id: 9, name: "Вертолет", price: 4500, category: "Спорт", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10" },
+  { id: 10, name: "Банная Печь", price: 499, category: "Спорт", image: "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"}
 ];
 
 function PopularItems() {
@@ -38,7 +38,7 @@ function PopularItems() {
                 Популярные товары
             </h1>
             <div className="relative 
-                max-w-7xl
+                max-w-6xl
                 mx-auto">
                 <button onClick={()=> scroll(-1)} 
                     className="absolute 
@@ -66,16 +66,18 @@ function PopularItems() {
                     snap-x 
                     snap-proximity 
                     py-2
-                    max-w-6xl
+                    max-w-5xl
                     mx-auto">
                         {products.map((product) => (
 
                         <ProductItem 
                         name = {product.name}
                         key = {product.id}
+                        id = {product.id}
                         image = {product.image}
                         price = {product.price}
                         alt = {product.name}
+                        category={product.category}
                         />
                             
                         

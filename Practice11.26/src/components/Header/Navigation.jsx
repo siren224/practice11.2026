@@ -8,7 +8,7 @@ function Navigation() {
         },
         {
             label: "Товары",
-            path: "/products"
+            path: "/catalog"
         }
     ];
 
