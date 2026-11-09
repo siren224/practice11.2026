@@ -11,12 +11,13 @@ function ProductItem ( {image, name, price, id, category, inStock = true }) {
             rounded-2xl 
             bg-white 
             shadow-sm 
-            overflow-hidden">
+            overflow-hidden
+            w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]">
             <div className="aspect-square overflow-hidden">
                 <img 
-                     src={image} 
+                    src={image} 
                     alt={name} 
-                    className="-full w
+                    className="w-full 
                     h-full 
                     object-cover
                     transition-transform  

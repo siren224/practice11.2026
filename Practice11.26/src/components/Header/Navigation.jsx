@@ -1,6 +1,6 @@
 import NavItem from "./NavItem.jsx";
 
-function Navigation() {
+function Navigation({vertical = false, onNavigate }) {
     const navigationItems = [
         {
             label: "Главная",
@@ -13,12 +13,16 @@ function Navigation() {
     ];
 
     return (
-       <nav className="flex items-center gap-6">
+        <nav className={ vertical ? "flex flex-col gap-1" : 
+        "flex items-canter gap-6"}>
+
             {navigationItems.map((item) => (
                 <NavItem
                 key={item.path}
                 label={item.label}
                 path={item.path}
+                vertical={vertical}
+                onClick={onNavigate}
                 />
             ))}
         </nav>

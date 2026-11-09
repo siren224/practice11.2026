@@ -49,14 +49,14 @@ function Footer() {
                     <div key={col.id}>
                         <h4 className="text-xs 
                             uppercase 
-                            racking-widest 
+                            tracking-widest 
                             text-gray-500 
                             mb-4">
                             {col.title}    
                         </h4>
                         <ul className="space-y-2">
                             {col.links.map((link) => (
-                                <li key={link}>
+                                <li key={link.label}>
                                     <Link to={link.to} className="text-gray-600 
                                         hover:text-black 
                                         transition">
@@ -69,13 +69,13 @@ function Footer() {
                 ))}
             </div>
 
-            <div className="border=t">
-                <div className="max-w-7xl 
+            <div className="border-t">
+                <div className="max-w-6xl 
                     mx-auto 
                     px-4 py-6 
                     flex 
-                    flex-col s
-                    m:flex-row 
+                    flex-col 
+                    sm:flex-row 
                     justify-between 
                     gap-2 
                     text-sm 

@@ -26,7 +26,8 @@ function PopularItems() {
         } else if (direction === -1 && el.scrollLeft <= 5) {
             el.scrollTo({ left: maxScroll, behavior: "smooth"});
         } else {
-            el.scrollBy({ left: direction * 280, behavior: "smooth" });
+            const step = el.firstElementChild.offsetWidth + 24;
+            el.scrollBy({ left: direction * step, behavior: "smooth" });
         }
     };
     return (
@@ -39,7 +40,8 @@ function PopularItems() {
             </h1>
             <div className="relative 
                 max-w-6xl
-                mx-auto">
+                mx-auto
+                px-4">
                 <button onClick={()=> scroll(-1)} 
                     className="absolute 
                     rounded-xl
@@ -50,7 +52,7 @@ function PopularItems() {
                     shadow-md 
                     border
                     border-gray-400
-                    flex 
+                    hidden sm:flex 
                     items-center 
                     justify-center 
                     cursor-pointer 
@@ -94,7 +96,7 @@ function PopularItems() {
                     shadow-md 
                     border
                     border-gray-400
-                    flex 
+                    hidden sm:flex 
                     items-center 
                     justify-center 
                     cursor-pointer 
