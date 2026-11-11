@@ -15,8 +15,7 @@ function NavItem({ label, path, vertical = false, onClick }) {
                     ${
                         isActive ? "text-gray-950" : "text-gray-600 hover:text-gray-950"
                     }`
-            }
-        >
+                }>
             {label}
         </NavLink>
     );

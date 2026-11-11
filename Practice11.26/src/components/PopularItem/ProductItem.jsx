@@ -1,18 +1,9 @@
 import { ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 
-function ProductItem ( {image, name, price, id, category, inStock = true }) {
+function ProductItem({ image, name, price, id, category, inStock = true, className = "" }) {
     return (
-        <div key={id}
-            className="group 
-            shrink-0 
-            w-64
-            snap-start
-            rounded-2xl 
-            bg-white 
-            shadow-sm 
-            overflow-hidden
-            w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]">
+        <div className={`group rounded-2xl bg-white shadow-sm overflow-hidden ${className}`}>
             <div className="aspect-square overflow-hidden">
                 <img 
                     src={image} 
