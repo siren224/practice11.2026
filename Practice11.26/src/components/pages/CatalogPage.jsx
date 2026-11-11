@@ -1,9 +1,36 @@
 
+import { useState } from "react";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ProductGrid from "../Catalog/ProductGrid.jsx";
-import { products } from "../../data/products";
+import { products } from "../../data/products.jsx";
 
-function CatalogPage () {
+const defaultFilters = { category: "all", min: "", max: "", inStock: false, search: "", sort: "new" };
+const sorts = [
+    { value: "new", label: "Новые" },
+    { value: "cheap", label: "Дешевые" },
+    { value: "expesnive", label: "Дороже" },
+];
+
+function CatalogPage ({ }) {
+    const [filters, setFilters] = useState(defaultFilters);
+
+    const update = (key, value) => setFilters({ ...filters, [key]: value});
+    const reset = () => setFilters(defaultFilters);
+
+    const categories = [...new Set(products.map((p) => p.category))];
+
+    const visible = products 
+        .filter((p) => filters.category === "all" || p.category === filters.category)
+        .filter((p) => filters.min === "" || p.price >= Number(filters.min))
+        .filter((p) => filters.max === "" || p.price <= Number(filters.max))
+        .filter((p) => !filters.inStock || p.inStock)
+        .filter((p) => p.name.toLowerCase().includes(filters.search.toLowerCase()))
+        .sort((a, b) => {
+            if (filters.sort === "cheap") return a.price - b.price;
+            if (filters.sort === "expeensive") return b.price - a.price;
+            return b.id - a.id;
+        });
+        
     return (
         <section className="mx-auto max-w-6xl px-4 py-10">
     <h1 className="text-3xl font-bold">Каталог</h1>
@@ -16,8 +43,6 @@ function CatalogPage () {
                 <input
                     type="search"
                     placeholder="Поиск по названию"
-                    value={filters.search}
-                    onChange={(e) => update("search", e.target.value)}
                     className="w-full rounded-full bg-stone-100 px-5 py-2.5 text-sm outline-none sm:max-w-xs"
                 />
                 <div className="flex gap-1 rounded-full bg-stone-100 p-1">
