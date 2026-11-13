@@ -11,6 +11,7 @@ function ProductGrid({ products }) {
                     image={product.image}
                     price={product.price}
                     category={product.category}
+                    inStock={product.inStock}
                 />
             ))}
         </div>

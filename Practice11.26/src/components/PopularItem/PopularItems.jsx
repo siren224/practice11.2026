@@ -1,10 +1,15 @@
 import ProductItem from "./ProductItem";
 import {useRef} from "react";
-import { products } from "../../data/products.jsx";
+import { useProducts } from "../../hooks/useProducts.js";
 
 
 function PopularItems() {
     const listRef = useRef(null);
+
+    const { products, loading, error } = useProducts();
+
+    if (loading) return <p className="py-20 text-center text-gray-500">Загрузка...</p>;
+    if (error) return <p className="py-20 text-center text-red-600">Ошибка: {error}</p>;
 
     const scroll = (direction) => {
         const el = listRef.current;
@@ -69,6 +74,7 @@ function PopularItems() {
                         price = {product.price}
                         alt = {product.name}
                         category={product.category}
+                        inStock ={product.inStock}
                         className="shrink-0 snap-start w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"
                         />
                             

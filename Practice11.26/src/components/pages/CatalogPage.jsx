@@ -2,24 +2,30 @@
 import { useState } from "react";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ProductGrid from "../Catalog/ProductGrid.jsx";
-import { products } from "../../data/products.jsx";
+import { useProducts } from "../../hooks/useProducts.js";
 
-const defaultFilters = { category: "all", min: "", max: "", inStock: false, search: "", sort: "new" };
+const defaultFilters = { category: "all", min: "", max: "", inStock: false, search: "", sort: "default" };
 const sorts = [
+    { value: "default", label: "Обычные"},
     { value: "new", label: "Новые" },
     { value: "cheap", label: "Дешевые" },
-    { value: "expesnive", label: "Дороже" },
+    { value: "expensive", label: "Дороже" },
 ];
 
-function CatalogPage ({ }) {
+function CatalogPage() {
     const [filters, setFilters] = useState(defaultFilters);
+    const { products, loading, error, reload } = useProducts();
 
     const update = (key, value) => setFilters({ ...filters, [key]: value});
     const reset = () => setFilters(defaultFilters);
 
-    const categories = [...new Set(products.map((p) => p.category))];
+    if (loading) return <p className="mx-auto max-w-6xl px-4 py-10">Загрузка товаров...</p>;
+    if (error) return <p className="mx-auto max-w-6xl px-4 py-10 text-red-600" role="alert">{error}</p>;
 
-    const visible = products 
+    const categories = [...new Set(products.map((p) => p.category))];
+    const source = filters.sort === "new" ? [...products].reverse() : products;
+
+    const visible = source 
         .filter((p) => filters.category === "all" || p.category === filters.category)
         .filter((p) => filters.min === "" || p.price >= Number(filters.min))
         .filter((p) => filters.max === "" || p.price <= Number(filters.max))
@@ -27,9 +33,15 @@ function CatalogPage ({ }) {
         .filter((p) => p.name.toLowerCase().includes(filters.search.toLowerCase()))
         .sort((a, b) => {
             if (filters.sort === "cheap") return a.price - b.price;
-            if (filters.sort === "expeensive") return b.price - a.price;
-            return b.id - a.id;
+            if (filters.sort === "expensive") return b.price - a.price;
+            return 0;
         });
+
+    {!loading && !error && <p className="mb-4 text-sm text-gray-500">Найдено: <b>{visible.length}</b></p>}
+
+    {loading && <ProductsLoader />}
+    {error && <ErrorMessage message={error} onRetry={reload} />}
+    {!loading && !error && <ProductGrid products={visible} />}
         
     return (
         <section className="mx-auto max-w-6xl px-4 py-10">
@@ -45,7 +57,7 @@ function CatalogPage ({ }) {
                     placeholder="Поиск по названию"
                     className="w-full rounded-full bg-stone-100 px-5 py-2.5 text-sm outline-none sm:max-w-xs"
                 />
-                <div className="flex gap-1 rounded-full bg-stone-100 p-1">
+                <div className="flex flex-wrap gap-1 rounded-3xl bg-stone-100 p-1">
                     {sorts.map((s) => (
                         <button
                             key={s.value}

@@ -8,13 +8,20 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                 <img 
                     src={image} 
                     alt={name} 
-                    className="w-full 
-                    h-full 
-                    object-cover
-                    transition-transform  
-                    duration-500 
-                    group-hover:scale-107
-                    cursor-pointer" />
+                    className={`h-full 
+                        w-full 
+                        object-cover 
+                        transition-transform 
+                        duration-500 
+                        group-hover:scale-107 
+                        ${!inStock ? "grayscale opacity-60" : ""
+                    }`}
+                />
+                 {!inStock && (
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-gray-700">
+                        Нет в наличии
+                    </span>
+                 )}
                 </div>
                 <div className="p-4 
                     flex 
@@ -30,21 +37,15 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                     <div className="flex 
                         items-center 
                         justify-between">
-                        <span className="font-bold">
+                        <span className={`font-bold ${!inStock ? "text-gray-400" : ""}`}>
                             {price.toLocaleString("ru-RU")} ₽
                         </span>
-                        {inStock && (
-                            <span className="flex 
-                            items-center 
-                            gap-1.5 
-                            text-xs 
-                            text-gray-600">
-                                <span className="w-1.5 h-1.5 
-                                rounded-full 
-                                bg-brand" />
-                                В наличии
-                            </span>
-                        )}
+
+                        <span className="flex items-center gap-1.5 text-xs text-gray-600">
+                            
+                            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-brand" : "bg-gray-300"}`} />
+                                {inStock ? "В наличии" : "Нет в наличии"}
+                        </span>
                     </div>
 
                     <div className="flex gap-2 mt-2">
@@ -60,22 +61,29 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                         text-center">
                         Подробнее
                     </Link>
-                    <button className="flex-1 
-                        rounded-lg 
-                        bg-emerald-900
-                        text-white 
-                        py-2 
-                        text-sm 
-                        cursor-pointer 
-                        flex 
-                        items-center 
-                        justify-center 
-                        gap-1.5 
-                        hover:opacity-90 
-                        active:scale-95 
-                        transition">
-                        <ShoppingBag className="w-4 h-4" />
-                        В корзину
+                    <button 
+                        disabled={!inStock}
+                        className="flex 
+                            flex-1 
+                            items-center 
+                            justify-center 
+                            gap-1.5 
+                            rounded-lg 
+                            bg-emerald-900 
+                            py-2 
+                            text-sm 
+                            text-white 
+                            cursor-pointer 
+                            transition
+                            hover:opacity-90 
+                            active:scale-95
+                            disabled:cursor-not-allowed 
+                            disabled:bg-gray-200 
+                            disabled:text-gray-500 
+                            disabled:hover:opacity-100 
+                            disabled:active:scale-100">
+                            <ShoppingBag className="w-4 h-4" />
+                            {inStock ? "В корзину" : "Недоступно"}
                     </button>
                 </div>
             </div>
