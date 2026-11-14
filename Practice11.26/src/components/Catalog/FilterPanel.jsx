@@ -2,7 +2,7 @@ const title = "mb-3 text-xs uppercase tracking-widest text-gray-500";
 
 function FilterPanel({ filters, categories, onChange, onReset }) {
     return (
-        <aside className="h-fit rounded-3xl bg-stone-100 p-6 lg:sticky lg:top-4">
+        <aside className="h-fit rounded-3xl bg-stone-100 p-6 lg:sticky lg:top-24">
             <h2 className="mb-5 text-lg font-semibold">Фильтры</h2>
 
             <h3 className={title}>Категория</h3>

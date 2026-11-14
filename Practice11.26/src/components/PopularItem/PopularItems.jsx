@@ -26,12 +26,12 @@ function PopularItems() {
     };
     return (
         <section>
-            <h1 className="text-2xl 
+            <h2 className="text-2xl 
                 font-bold 
                 text-center
                 mb-6">
                 Популярные товары
-            </h1>
+            </h2>
             <div className="relative 
                 max-w-6xl
                 mx-auto
@@ -72,7 +72,6 @@ function PopularItems() {
                         id = {product.id}
                         image = {product.image}
                         price = {product.price}
-                        alt = {product.name}
                         category={product.category}
                         inStock ={product.inStock}
                         className="shrink-0 snap-start w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"

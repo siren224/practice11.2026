@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function ProductItem({ image, name, price, id, category, inStock = true, className = "" }) {
     return (
         <div className={`group rounded-2xl bg-white shadow-sm overflow-hidden ${className}`}>
-            <div className="aspect-square overflow-hidden">
+            <div className="relative aspect-square overflow-hidden">
                 <img 
                     src={image} 
                     alt={name} 
@@ -22,7 +22,7 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                         Нет в наличии
                     </span>
                  )}
-                </div>
+            </div>
                 <div className="p-4 
                     flex 
                     flex-col 
