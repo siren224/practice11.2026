@@ -19,7 +19,7 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                 />
                  {!inStock && (
                     <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-gray-700">
-                        Нет в наличии
+                        Нет свободных слотов
                     </span>
                  )}
             </div>
@@ -43,8 +43,8 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
 
                         <span className="flex items-center gap-1.5 text-xs text-gray-600">
                             
-                            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-brand" : "bg-gray-300"}`} />
-                                {inStock ? "В наличии" : "Нет в наличии"}
+                            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-purple" : "bg-gray-300"}`} />
+                                {inStock ? "Доступна запись" : "Нет свободных слотов"}
                         </span>
                     </div>
 
@@ -69,7 +69,7 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                             justify-center 
                             gap-1.5 
                             rounded-lg 
-                            bg-emerald-900 
+                            bg-brand
                             py-2 
                             text-sm 
                             text-white 
@@ -83,7 +83,7 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                             disabled:hover:opacity-100 
                             disabled:active:scale-100">
                             <ShoppingBag className="w-4 h-4" />
-                            {inStock ? "В корзину" : "Недоступно"}
+                            {inStock ? "Записаться" : "Недоступно"}
                     </button>
                 </div>
             </div>

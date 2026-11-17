@@ -1,51 +1,14 @@
 import ProductsLoader from "../common/ProductsLoader.jsx";
 import ErrorMessage from "../common/ErrorMessage.jsx";
-import { useEffect, useState } from "react";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ProductGrid from "../Catalog/ProductGrid.jsx";
 import { useProducts } from "../../hooks/useProducts.js";
+import { useCatalogFilters } from "../../hooks/useCatalogFilters.js";
 import { Search, X } from "lucide-react";
 
-const defaultFilters = { category: "all", min: "", max: "", inStock: false, search: "", sort: "default" };
-const sorts = [
-    { value: "default", label: "Обычные"},
-    { value: "new", label: "Новые" },
-    { value: "cheap", label: "Дешевые" },
-    { value: "expensive", label: "Дороже" },
-];
-
 function CatalogPage() {
-    const [filters, setFilters] = useState(() => {
-        const saved = localStorage.getItem("catalogFilters");
-        return saved ? JSON.parse(saved) : defaultFilters;
-    });
-
-    useEffect(() => {
-        localStorage.setItem("catalogFilters", JSON.stringify(filters));
-    }, [filters]);
-
     const { products, loading, error, reload } = useProducts();
-
-    const update = (key, value) => setFilters({ ...filters, [key]: value});
-    const reset = () => setFilters(defaultFilters);
-
-    const categories = [...new Set(products.map((p) => p.category))];
-    const source = filters.sort === "new" ? [...products].reverse() : products;
-
-    const query = filters.search.trim().toLowerCase();
-    
-    const visible = source 
-        .filter((p) => filters.category === "all" || p.category === filters.category)
-        .filter((p) => filters.min === "" || p.price >= Number(filters.min))
-        .filter((p) => filters.max === "" || p.price <= Number(filters.max))
-        .filter((p) => !filters.inStock || p.inStock)
-        .filter((p) => p.name.toLowerCase().includes(filters.search.toLowerCase()))
-        .filter((p) => p.name.toLowerCase().includes(query))
-        .sort((a, b) => {
-            if (filters.sort === "cheap") return a.price - b.price;
-            if (filters.sort === "expensive") return b.price - a.price;
-            return 0;
-        });
+    const { filters, update, reset, categories, sorts, visible } = useCatalogFilters(products);
 
     return (
         <section className="mx-auto max-w-6xl px-4 py-10">

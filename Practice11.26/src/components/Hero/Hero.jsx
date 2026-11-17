@@ -13,13 +13,13 @@ function Hero() {
                 lg:grid-cols-2 
                 lg:py-20">
                 <HeroContent 
-                    label="Новая коллекция - 2026"
-                    title="Вещи, которые служат долго"
-                    description="одежда и аксессуары, которые не теряют актуальности и служат долго"
+                    label="JDM AUTOMOTIVE PERFORMANCE & SERVICE"
+                    title="PERFORMANCE IS AN ART"
+                    description="EST. 1999 · JAPANESE AUTOMOTIVE CULTURE"
                 />
 
                 <HeroMedia
-                    image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuznyJMeGfWMj8_Xv0jFmsck7JJKiMJwU-ClGNv8yR7A&s=10"
+                    image="src\assets\MidNight.png  "
                     productCount={9}
                 />
             </div>

@@ -6,14 +6,11 @@ function HeroMedia({
 }) {
     return (
         <div className="relative">
-            <img 
-            src={image}
-            alt="Покупатель с товарами"
-            className="h-[380px] 
-            w-full 
-            rounded-2xl 
-            object-cover"
-            />
+           <img 
+  src={image}
+  alt="MidNight Club"
+  className="w-full h-[380px] rounded-2xl object-contain"
+/>
 
             <ProductCounter
                 count={productCount}

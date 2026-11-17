@@ -38,12 +38,12 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
             </div>
 
             <label className="mb-6 flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-white px-4 py-3 text-sm has-[:checked]:border-brand">
-                Только в наличии
+                Только доступные
                 <input
                     type="checkbox"
                     checked={filters.inStock}
                     onChange={(e) => onChange("inStock", e.target.checked)}
-                    className="h-4 w-4 accent-emerald-900"
+                    className="h-4 w-4 accent-brand"
                 />
             </label>
 

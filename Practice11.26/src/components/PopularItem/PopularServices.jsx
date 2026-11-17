@@ -1,4 +1,4 @@
-import ProductItem from "./ProductItem";
+import ProductItem from "./ProductItem.jsx";
 import {useRef} from "react";
 import { useProducts } from "../../hooks/useProducts.js";
 
@@ -26,8 +26,8 @@ function PopularItems() {
     };
     return (
         <section>
-            <h2 className="text-2xl 
-                font-bold 
+            <h2 className="text-3xl 
+                font-heading
                 text-center
                 mb-6">
                 Популярные товары

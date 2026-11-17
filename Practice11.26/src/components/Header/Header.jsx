@@ -18,7 +18,7 @@ function Header() {
             <div className="mx-auto max-w-6xl px-6 py-3">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-8">
-                        <Brand name="Витрина" />
+                        <Brand name="MidNight Club" />
                         <div className="hidden md:block">
                             <Navigation />
                         </div>
@@ -32,7 +32,7 @@ function Header() {
                             <User className="h-5 w-5" />
                         </Link>
                         <Link to="/cart" aria-label="Корзина" className={iconBtn}>
-                            <ShoppingBag className="h-5 w-5" />
+                            <ShoppingBag className="h-5 w-5 cursor-pointer" />
                         </Link>
                         <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>
                             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

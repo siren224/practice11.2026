@@ -7,7 +7,7 @@ function Navigation({vertical = false, onNavigate }) {
             path: "/"
         },
         {
-            label: "Товары",
+            label: "Услуги",
             path: "/catalog"
         }
     ];

@@ -10,11 +10,11 @@ function Brand({ name }) {
                     items-center 
                     justify-center 
                     rounded-lg 
-                    bg-emerald-900 
+                    bg-brand
                     text-sm 
                     font-semibold 
                     text-white">
-                    В
+                    M
                 </div>
 
                 <span className="text-sm 

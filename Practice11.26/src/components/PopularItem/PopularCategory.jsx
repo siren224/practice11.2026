@@ -25,7 +25,7 @@ function PopularCategory() {
                         категории
                     </p>
                     <h2 className="text-4xl
-                        font-serif">
+                        font-heading">
                         Популярные категории
                     </h2>
                 </div>
