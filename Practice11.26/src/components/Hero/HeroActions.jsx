@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function HeroActions() {
     return (
-        <div className="mt-8 flex items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to="/catalog">
                 <button type="button" className="rounded-lg
                     bg-primary

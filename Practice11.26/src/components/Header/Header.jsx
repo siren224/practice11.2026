@@ -16,7 +16,7 @@ function Header() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-line bg-surface md:bg-surface/80 backdrop-blur-md">
-            <div className="mx-auto max-w-6xl px-6 py-3">
+            <div className="mx-auto max-w-6xl px-4 md:px-6 py-3">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-8">
                         <Brand name="MidNight Club" />
@@ -35,7 +35,7 @@ function Header() {
                             <Link to="/login" aria-label="Войти" className={iconBtn}>
                                 <User className="h-5 w-5" />
                             </Link>
-                            <Link to="/booking" aria-label="Корзина" className={iconBtn}>
+                            <Link to="/booking" aria-label="Запись" className={iconBtn}>
                                 <ShoppingBag className="h-5 w-5 cursor-pointer" />
                             </Link>
                             <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>

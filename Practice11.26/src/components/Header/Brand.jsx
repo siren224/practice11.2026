@@ -17,10 +17,12 @@ function Brand({ name }) {
                     M
                 </div>
 
-                <span className="text-sm 
+                <span className="text-xs
+                    md:text-sm
                     font-semibold 
                     uppercase 
-                    tracking-[0.2em] 
+                    tracking-[0.12em] 
+                    sm:tracking-[0.2em] 
                     text-ink
                     whitespace-nowrap">
                     {name}

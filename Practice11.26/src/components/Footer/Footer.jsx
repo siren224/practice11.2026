@@ -14,7 +14,7 @@ const columns = [
     ]},
     { id: 3, title: "Сервис", links: [
         { label: "Админ-панель", to: "/admin" },
-        { label: "Упраавление товарами", to: "/admin/services" },
+        { label: "Управление товарами", to: "/admin/services" },
         { label: "Категории", to: "/admin/categories" },
     ]},
 ];
@@ -81,7 +81,7 @@ function Footer() {
                     text-sm 
                     text-muted">
                     <span>
-                        © 2026 Витрина. Учебный проект.
+                        
                     </span>
                     <span>
                         React · Tailwind CSS · React Router

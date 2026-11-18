@@ -43,7 +43,7 @@ function ServiceItem({ image, name, price, id, category, available = true, class
 
                         <span className="flex items-center gap-1.5 text-xs text-muted">
                             
-                            <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-accent" : "bg-gray-300"}`} />
+                            <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-accent" : "bg-muted"}`} />
                                 {available ? "Доступна запись" : "Нет свободных слотов"}
                         </span>
                     </div>

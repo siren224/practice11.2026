@@ -11,7 +11,7 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
                     <button
                         key={c}
                         onClick={() => onChange("category", c)}
-                        className={`rounded-xl px-3 py-2 text-center leading-tight text-smcursor-pointer transition ${
+                        className={`rounded-full px-3 py-2 text-sm cursor-pointer transition ${
                             c === "all" ? "col-span-2" : ""
                         } ${
                             filters.category === c ? "bg-primary text-white" : "bg-surface hover:bg-surface-2"
@@ -22,7 +22,7 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
                 ))}
             </div>
 
-            <h3 className={title}>Цена, ₽</h3>
+            <h3 className={title}>Цена, $</h3>
             <div className="mb-6 flex items-center gap-2">
                 <input
                     type="number" min="0" placeholder="от"

@@ -2,21 +2,32 @@ import ServicesLoader from "../common/ServicesLoader.jsx";
 import ErrorMessage from "../common/ErrorMessage.jsx";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ServiceGrid from "../Catalog/ServiceGrid.jsx";
+import { useState } from "react";
+import { Search, X, SlidersHorizontal } from "lucide-react";
 import { useServices } from "../../hooks/useServices.js";
 import { useCatalogFilters } from "../../hooks/useCatalogFilters.js";
-import { Search, X } from "lucide-react";
 
 function CatalogPage() {
     const { services, loading, error, reload } = useServices();
     const { filters, update, reset, categories, sorts, visible } = useCatalogFilters(services);
+    const [showFilters, setShowFilters] = useState(false);
 
     return (
-        <section className="mx-auto max-w-6xl px-4 py-10">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
             <h1 className="text-3xl font-bold">Каталог</h1>
 
-            <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[280px_1fr]">
-                <FilterPanel filters={filters} categories={categories} onChange={update} onReset={reset} />
+            <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm cursor-pointer hover:bg-surface-2 transition lg:hidden"
+            >
+                <SlidersHorizontal className="h-4 w-4" />
+                {showFilters ? "Скрыть фильтры" : "Фильтры"}
+            </button>
 
+            <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[280px_1fr]">
+                <div className={`${showFilters ? "block" : "hidden"} lg:block`}>
+                    <FilterPanel filters={filters} categories={categories} onChange={update} onReset={reset} />
+                </div>
                 <div>
                     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="relative w-full sm:max-w-xs">
@@ -38,12 +49,12 @@ function CatalogPage() {
                                 </button>
                             )}
                         </div>
-                        <div className="flex flex-wrap gap-1 rounded-3xl bg-surface-2 p-1">
+                        <div className="grid grid-cols-2 gap-1 rounded-3xl bg-surface-2 p-1 sm:flex sm:shrink-0">
                             {sorts.map((s) => (
                                 <button
                                     key={s.value}
                                     onClick={() => update("sort", s.value)}
-                                    className={`rounded-full px-4 py-1.5 text-sm cursor-pointer transition ${
+                                    className={`rounded-full px-4 sm:px-6 py-1.5 text-sm cursor-pointer transition ${
                                         filters.sort === s.value ? "bg-surface shadow-sm" : "text-muted"
                                     }`}
                                 >

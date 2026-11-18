@@ -9,8 +9,8 @@ function Hero() {
                 grid max-w-6xl 
                 grid-cols-1
                 items-center 
-                gap-12 
-                px-6 py-16 
+                gap-8 lg:gap-12 
+                px-4 py-10 sm:px-6 sm:py-16 
                 lg:grid-cols-2 
                 lg:py-20">
                 <HeroContent 
