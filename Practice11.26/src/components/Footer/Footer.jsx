@@ -2,17 +2,17 @@ import Brand from "../Header/Brand.jsx";
 import { Link } from "react-router-dom";
 
 const columns = [
-    { id: 1, title: "Каталог", links: [
-        { label: "Все товары", to: "/catalog" },
+    { id: 1, title: "Услуги", links: [
+        { label: "Все Услуги", to: "/catalog" },
         { label: "Новинки", to: "/catalog" },
         { label: "Скидки", to: "/catalog"}, 
     ]},
-    { id: 2, title: "Покупателям", links: [
-        { label: "Корзина", to: "/booking" },
+    { id: 2, title: "Клиентам", links: [
+        { label: "Запись", to: "/booking" },
         { label: "Вход", to: "/login" },
         { label: "Регистрция", to: "/login" },
     ]},
-    { id: 3, title: "Магазин", links: [
+    { id: 3, title: "Сервис", links: [
         { label: "Админ-панель", to: "/admin" },
         { label: "Упраавление товарами", to: "/admin/services" },
         { label: "Категории", to: "/admin/categories" },
@@ -23,7 +23,7 @@ function Footer() {
     return (
         <footer className="border-t 
         mt-16
-        border-gray-300">
+        border-line">
             <div className="max-w-6xl 
                 mx-auto 
                 px-4 py-12 
@@ -36,13 +36,13 @@ function Footer() {
                     <div className="flex 
                         items-center 
                         gap-3">
-                        <Brand name="Витрина" />
+                        <Brand name="MidNight Club" />
                     </div>
                     <p className="mt-4 
                     text-sm 
-                    text-gray-500 
+                    text-muted 
                     max-w-xs">
-                        Учебный интернет-магазин: витрина, корзина и админ-панель с CRUD на React.
+                        MidNight Club, автосервис для легковых автомобилей.
                     </p>
                 </div>
                 {columns.map((col) => (
@@ -50,15 +50,15 @@ function Footer() {
                         <h4 className="text-xs 
                             uppercase 
                             tracking-widest 
-                            text-gray-500 
+                            text-muted 
                             mb-4">
                             {col.title}    
                         </h4>
                         <ul className="space-y-2">
                             {col.links.map((link) => (
                                 <li key={link.label}>
-                                    <Link to={link.to} className="text-gray-600 
-                                        hover:text-black 
+                                    <Link to={link.to} className="text-muted 
+                                        hover:text-ink 
                                         transition">
                                         {link.label}
                                     </Link>
@@ -79,7 +79,7 @@ function Footer() {
                     justify-between 
                     gap-2 
                     text-sm 
-                    text-gray-500">
+                    text-muted">
                     <span>
                         © 2026 Витрина. Учебный проект.
                     </span>

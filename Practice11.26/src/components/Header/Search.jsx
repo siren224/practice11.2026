@@ -14,7 +14,7 @@ function Search () {
                 <input
                     type="search"
                     placeholder="Поиск услуг"
-                    className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-4 text-sm text-ink outline-none placeholder:text-muted focus:border-gray-400"
+                    className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-4 text-sm text-ink outline-none placeholder:text-muted focus:border-line"
                 />
         </div>
     );

@@ -13,7 +13,7 @@ function HeroContent({
                 font-medium
                 uppercase 
                 tracking-[0.2em] 
-                text-gray-500">
+                text-muted">
                 {label}
             </p>
 
@@ -30,7 +30,7 @@ function HeroContent({
                 max-w-lg 
                 text-base 
                 leading-7 
-                text-gray-500">
+                text-muted">
                 {description}
             </p>
 

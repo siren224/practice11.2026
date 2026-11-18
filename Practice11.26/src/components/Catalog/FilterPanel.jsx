@@ -1,4 +1,4 @@
-const title = "mb-3 text-xs uppercase tracking-widest text-gray-500";
+const title = "mb-3 text-xs uppercase tracking-widest text-muted";
 
 function FilterPanel({ filters, categories, onChange, onReset }) {
     return (
@@ -12,7 +12,7 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
                         key={c}
                         onClick={() => onChange("category", c)}
                         className={`rounded-full px-3 py-1.5 text-sm cursor-pointer transition ${
-                            filters.category === c ? "bg-primary text-white" : "bg-surface hover:"
+                            filters.category === c ? "bg-primary text-white" : "bg-surface hover:bg-surface-2"
                         }`}
                     >
                         {c === "all" ? "Все" : c}
@@ -49,7 +49,7 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
 
             <button
                 onClick={onReset}
-                className="cursor-pointer text-sm text-gray-500 underline underline-offset-4 hover:text-black"
+                className="cursor-pointer text-sm text-muted underline underline-offset-4 hover:text-ink"
             >
                 Сбросить всё
             </button>

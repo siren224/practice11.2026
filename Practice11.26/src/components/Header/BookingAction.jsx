@@ -10,8 +10,8 @@ function BookingAction({ count }) {
                 text-sm 
                 text-ink 
                 transition-colors 
-                hover:">
-                Корзина ({count})
+                hover:bg-surface-2">
+                Запись
             </button>
         </Link>
     );

@@ -32,7 +32,7 @@ function CatalogPage() {
                                 <button
                                     onClick={() => update("search", "")}
                                     aria-label="Очистить поиск"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-black"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
                                 >
                                     <X className="h-4 w-4" />
                                 </button>
@@ -44,7 +44,7 @@ function CatalogPage() {
                                     key={s.value}
                                     onClick={() => update("sort", s.value)}
                                     className={`rounded-full px-4 py-1.5 text-sm cursor-pointer transition ${
-                                        filters.sort === s.value ? "bg-surface shadow-sm" : "text-gray-500"
+                                        filters.sort === s.value ? "bg-surface shadow-sm" : "text-muted"
                                     }`}
                                 >
                                     {s.label}
@@ -54,15 +54,15 @@ function CatalogPage() {
                     </div>
 
                     {!loading && !error && (
-                        <p className="mb-4 text-sm text-gray-500">Найдено: <b>{visible.length}</b></p>
+                        <p className="mb-4 text-sm text-muted">Найдено: <b>{visible.length}</b></p>
                     )}
                     
                     {loading && <ServicesLoader />}
                     {error && <ErrorMessage message={error} onRetry={reload} />}
                     {!loading && !error && visible.length === 0 && (
-                        <p className="py-16 text-center text-gray-500">
+                        <p className="py-16 text-center text-muted">
                             Ничего не найдено{filters.search && <> по запросу «{filters.search}»</>}.{" "}
-                            <button onClick={reset} className="cursor-pointer underline hover:text-black">
+                            <button onClick={reset} className="cursor-pointer underline hover:text-ink">
                                 Сбросить фильтры
                             </button>
                         </p>

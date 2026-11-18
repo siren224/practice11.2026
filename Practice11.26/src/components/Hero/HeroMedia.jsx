@@ -9,7 +9,7 @@ function HeroMedia({
            <img 
             src={image}
             alt="MidNight Club"
-            className="w-full h-[380px] rounded-2xl object-contain"
+            className="w-full h-[380px] rounded-2xl object-contain mix-blend-multiply dark:invert dark:mix-blend-screen"
         />
 
             <ServiceCounter

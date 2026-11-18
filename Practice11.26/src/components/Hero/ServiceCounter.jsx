@@ -9,8 +9,8 @@ function ServiceCounter({ count }) {
             px-4 py-3 
             shadow-sm">
                 
-            <p className="text-xs text-gray-500">
-                Товаров в каталоге
+            <p className="text-xs text-muted">
+                услуг в каталоге
             </p>
 
             <span className="mt-1 

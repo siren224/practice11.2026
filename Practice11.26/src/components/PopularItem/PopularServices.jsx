@@ -8,7 +8,7 @@ function PopulaServices() {
 
     const { services, loading, error } = useServices();
 
-    if (loading) return <p className="py-20 text-center text-gray-500">Загрузка...</p>;
+    if (loading) return <p className="py-20 text-center text-muted">Загрузка...</p>;
     if (error) return <p className="py-20 text-center text-red-600">Ошибка: {error}</p>;
 
     const scroll = (direction) => {
@@ -30,7 +30,7 @@ function PopulaServices() {
                 font-heading
                 text-center
                 mb-6">
-                Популярные товары
+                Популярные услуги
             </h2>
             <div className="relative 
                 max-w-6xl

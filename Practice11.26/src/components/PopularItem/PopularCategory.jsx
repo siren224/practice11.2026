@@ -21,17 +21,17 @@ function PopularCategory() {
                     <p className="text-xs 
                         uppercase 
                         tracking-widest 
-                        text-gray-500">
-                        категории
+                        text-muted">
+                        Услуги
                     </p>
                     <h2 className="text-4xl
                         font-heading">
-                        Популярные категории
+                        Популярные услуги
                     </h2>
                 </div>
                 <Link to="/catalog" className="text-sm 
-                    text-gray-500 
-                    hover:text-black">
+                    text-muted 
+                    hover:text-ink">
                     Весь каталог
                 </Link>
             </div>

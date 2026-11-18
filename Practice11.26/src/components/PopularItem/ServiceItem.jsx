@@ -27,7 +27,7 @@ function ServiceItem({ image, name, price, id, category, available = true, class
                     flex 
                     flex-col 
                     gap-2">
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted">
                         {category}
                     </span>
                     <h3 className="font-medium text-sm">
@@ -38,10 +38,10 @@ function ServiceItem({ image, name, price, id, category, available = true, class
                         items-center 
                         justify-between">
                         <span className={`font-bold ${!available ? "text-muted" : ""}`}>
-                            {price.toLocaleString("ru-RU")} ₽
+                            {price.toLocaleString("ru-RU")} $
                         </span>
 
-                        <span className="flex items-center gap-1.5 text-xs text-gray-600">
+                        <span className="flex items-center gap-1.5 text-xs text-muted">
                             
                             <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-accent" : "bg-gray-300"}`} />
                                 {available ? "Доступна запись" : "Нет свободных слотов"}
@@ -79,11 +79,11 @@ function ServiceItem({ image, name, price, id, category, available = true, class
                             active:scale-95
                             disabled:cursor-not-allowed 
                             disabled:bg-surface-2 
-                            disabled:text-gray-500 
+                            disabled:text-muted 
                             disabled:hover:opacity-100 
                             disabled:active:scale-100">
                             <ShoppingBag className="w-4 h-4" />
-                            {available ? "Записаться" : "Недоступно"}
+                            {available ? "Записаться" : "Нет мест"}
                     </button>
                 </div>
             </div>

@@ -1,9 +1,10 @@
 import HeroContent from "./HeroContent.jsx";
 import HeroMedia from "./HeroMedia.jsx";
+import heroImage from "../../assets/MidNight.png"
 
 function Hero() {
     return (
-        <section className="bg-surface">
+        <section className="bg-page">
             <div className="mx-auto 
                 grid max-w-6xl 
                 grid-cols-1
@@ -19,7 +20,7 @@ function Hero() {
                 />
 
                 <HeroMedia
-                    image="src\assets\MidNight.png  "
+                    image={heroImage}
                     serviceCount={9}
                 />
             </div>

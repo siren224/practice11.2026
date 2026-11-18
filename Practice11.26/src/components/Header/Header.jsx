@@ -8,7 +8,7 @@ import Search from "./Search.jsx";
 import NavItem from "./NavItem.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
-const iconBtn = "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface cursor-pointer hover: transition";
+const iconBtn = "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface cursor-pointer hover:bg-surface-2 transition";
 
 function Header() {
     const [open, setOpen] = useState(false);

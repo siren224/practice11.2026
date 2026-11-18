@@ -21,7 +21,8 @@ function Brand({ name }) {
                     font-semibold 
                     uppercase 
                     tracking-[0.2em] 
-                    text-ink">
+                    text-ink
+                    whitespace-nowrap">
                     {name}
                 </span>
             </div>

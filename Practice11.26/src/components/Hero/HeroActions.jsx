@@ -28,8 +28,7 @@ function HeroActions() {
                     text-ink 
                     transition-colors
                     cursor-pointer
-                    hover:bg-surface-2
-                    hover:border-gray-350">
+                    hover:bg-surface-2">
                     Админ-панель
                 </button>
             </Link>

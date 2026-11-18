@@ -28,7 +28,7 @@ function Advantages() {
                             <Icon className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                             <div>
                                 <h3 className="font-semibold text-sm">{adv.title}</h3>
-                                <p className="text-sm text-gray-500">{adv.text}</p>
+                                <p className="text-sm text-muted">{adv.text}</p>
                             </div>
                         </div>
                     );
