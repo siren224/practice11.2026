@@ -11,7 +11,9 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
                     <button
                         key={c}
                         onClick={() => onChange("category", c)}
-                        className={`rounded-full px-3 py-1.5 text-sm cursor-pointer transition ${
+                        className={`rounded-xl px-3 py-2 text-center leading-tight text-smcursor-pointer transition ${
+                            c === "all" ? "col-span-2" : ""
+                        } ${
                             filters.category === c ? "bg-primary text-white" : "bg-surface hover:bg-surface-2"
                         }`}
                     >
@@ -37,7 +39,7 @@ function FilterPanel({ filters, categories, onChange, onReset }) {
                 />
             </div>
 
-            <label className="mb-6 flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-surface px-4 py-3 text-sm has-[:checked]:border-brand">
+            <label className="mb-6 flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-surface px-4 py-3 text-sm has-[:checked]:border-primary">
                 Только доступные
                 <input
                     type="checkbox"

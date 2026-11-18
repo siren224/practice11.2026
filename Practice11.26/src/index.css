@@ -45,3 +45,8 @@
   body { background: var(--page); color: var(--ink); }
   *, ::after, ::before {border-color: var(--line); }
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}

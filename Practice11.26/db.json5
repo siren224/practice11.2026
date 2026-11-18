@@ -12,7 +12,7 @@ services: [
     {
         "id": "2",
         "name": "Установка турбокомпрессора",
-        "price": 450,
+        "price": 470,
         "duration": 30,
         "category": "Двигатель и тюнинг",
         "available": true,

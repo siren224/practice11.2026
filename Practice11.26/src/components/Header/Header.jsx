@@ -24,22 +24,25 @@ function Header() {
                             <Navigation />
                         </div>
                     </div>
-                    <div className="hidden md:block">
+                    <div className="flex items-center gap-3">
+                        <div className="hidden md:block">
                             <HeaderActions />
                         </div>
+
                         <ThemeToggle />
 
-                    <div className="flex items-center gap-2 md:hidden">
-                        <Link to="/login" aria-label="Войти" className={iconBtn}>
-                            <User className="h-5 w-5" />
-                        </Link>
-                        <Link to="/booking" aria-label="Корзина" className={iconBtn}>
-                            <ShoppingBag className="h-5 w-5 cursor-pointer" />
-                        </Link>
-                        <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>
-                            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                        </button>
-                    </div>
+                        <div className="flex items-center gap-2 md:hidden">
+                            <Link to="/login" aria-label="Войти" className={iconBtn}>
+                                <User className="h-5 w-5" />
+                            </Link>
+                            <Link to="/booking" aria-label="Корзина" className={iconBtn}>
+                                <ShoppingBag className="h-5 w-5 cursor-pointer" />
+                            </Link>
+                            <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>
+                                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                            </button>
+                        </div>
+                    </div> 
                 </div>
                 {open && (
                     <div className="md:hidden mt-4 flex flex-col gap-3 pb-2">

@@ -4,7 +4,8 @@ function Search () {
     return (
         <div className="relative 
             w-full 
-            md:w-60">
+            md:w-60
+            ml-5">
             <SearchIcon className="absolute 
                 left-3 
                 top-1/2 
