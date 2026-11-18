@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const columns = [
     { id: 1, title: "Услуги", links: [
         { label: "Двигатель и тюнинг", to: "/catalog" },
-        { label: "Диагностика", to: "/catalog" },
+        { label: "Электроника и диагностика", to: "/catalog" },
         { label: "Экстерьер и дизайн", to: "/catalog"}, 
     ]},
     { id: 2, title: "Клиентам", links: [

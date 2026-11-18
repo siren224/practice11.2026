@@ -2,10 +2,10 @@ import ServiceCategory from "./ServiceCategory";
 import { Link } from "react-router-dom";
 
 const category = [
-  { id: 1, name: "Электроника", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwrGEwzGTuZrT45NyJeHWQi--dCROG5F6v4ekd0jVmYQ&s=10" },
-  { id: 2, name: "Одежда", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQza-B-WUeSqf28pnLvQiCPJu9noC1ygx6Wt8cPh8HWHg&s=10" },
-  { id: 3, name: "Дом", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqUc0deggZFJH_I-VI5s69l1HYYPUY_Dz3iy4EKfB-Sg&s=10" },
-  { id: 4, name: "Спорт", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5YF1uDfSpa2WKItTzcp3rqDJ9zbdzTCv6h0-P_CKhfQ&s=10" },
+  { id: 1, name: "Двигатель и тюнинг", image: "https://i.pinimg.com/736x/a0/a0/9f/a0a09fc697d16c94fac49234dcc11158.jpg" },
+  { id: 2, name: "Колёса и шины", image: "https://i.pinimg.com/736x/cb/fd/f1/cbfdf1d58b93afc81bfc38bbef3877b3.jpg" },
+  { id: 3, name: "Электроника и диагностика", image: "https://i.pinimg.com/736x/da/0c/ba/da0cbaed77d7d0949481aa4134401d2a.jpg" },
+  { id: 4, name: "Экстерьер и дизайн", image: "https://i.pinimg.com/736x/e7/49/40/e749403fd30be7f8c72f19e53196489a.jpg" },
 ];
 
 function PopularCategory() {
@@ -26,7 +26,7 @@ function PopularCategory() {
                     </p>
                     <h2 className="text-4xl
                         font-heading">
-                        Популярные услуги
+                        Популярные Категории
                     </h2>
                 </div>
                 <Link to="/catalog" className="text-sm 

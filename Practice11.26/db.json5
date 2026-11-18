@@ -2,111 +2,111 @@
 services: [
     {
         "id": "1",
-        "name": "Замена масла фильтров",
-        "price": 1500,
-        "duration": 30,
-        "category": "Спорт",
+        "name": "Чип-тюнинг Stage 2",
+        "price": 180,
+        "duration": 120,
+        "category": "Двигатель и тюнинг",
         "available": true,
-        "image": "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg"
+        "image": "https://i.pinimg.com/736x/bc/97/e2/bc97e2337aa03698d8525bd44fb85f45.jpg"
     },
     {
         "id": "2",
-        "name": "Мышь Игровая блади",
-        "price": 20,
+        "name": "Установка турбокомпрессора",
+        "price": 450,
         "duration": 30,
-        "category": "Дом",
+        "category": "Двигатель и тюнинг",
         "available": true,
-        "image": "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg"
+        "image": "https://media.istockphoto.com/id/1406339081/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%BE%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8F-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA-%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D1%82-%D0%B2-%D1%80%D1%83%D0%BA%D0%B0%D1%85-%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9-%D1%82%D1%83%D1%80%D0%B1%D0%BE%D0%BA%D0%BE%D0%BC%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%BE%D1%80.jpg?s=612x612&w=0&k=20&c=_c4YHkP1oNKvLWZs96aGVrbX5j0FgsHnCc0x7pyRnLI="
     },
     {
         "id": "3",
-        "name": "Мышь",
-        "price": 5,
+        "name": "Монтаж и балансировка колёс",
+        "price": 45,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Колёса и шины",
         "available": true,
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10"
+        "image": "https://i.pinimg.com/1200x/c8/50/49/c850499be604ffe398796629aa675154.jpg"
     },
     {
         "id": "4",
-        "name": "Вертолет",
-        "price": 4500,
+        "name": "Установка спортивных дисков",
+        "price": 90,
         "duration": 30,
-        "category": "Спорт",
-        "available": true,
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10"
+        "category": "Колёса и шины",
+        "available": false,
+        "image": "https://i.pinimg.com/736x/ab/71/68/ab7168e1b5165378fcb2c5e9bcf32003.jpg"
     },
     {
         "id": "5",
-        "name": "Банная Печь",
-        "price": 499,
+        "name": "Компьютерная диагностика",
+        "price": 50,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Электроника и диагностика",
         "available": false,
-        "image": "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"
+        "image": "https://i.pinimg.com/736x/d7/64/59/d76459d303b2c6de636302f704ce31b3.jpg"
     },
     {
         "id": "6",
-        "name": "Ботинки",
-        "price": 50,
+        "name": "Оклейка кузова винилом",
+        "price": 900,
         "duration": 30,
-        "category": "Спорт",
-        "available": false,
-        "image": "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg"
+        "category": "Экстерьер и дизайн",
+        "available": true,
+        "image": "https://i.pinimg.com/1200x/d1/84/31/d184310a244992dbb071c4f988f5c018.jpg"
     },
     {
         "id": "7",
-        "name": "Замена масла фильтров",
-        "price": 1500,
+        "name": "Установка аэродинамического обвеса",
+        "price": 450,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Экстерьер и дизайн",
         "available": true,
-        "image": "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg"
+        "image": "https://i.pinimg.com/1200x/2c/e1/9f/2ce19fc15479fd0180083f065fa72be2.jpg"
     },
     {
         "id": "8",
-        "name": "Мышь Игровая блади",
-        "price": 20,
+        "name": "Установка койловерной подвески",
+        "price": 220,
         "duration": 30,
-        "category": "Дом",
+        "category": "Подвеска и тормоза",
         "available": true,
-        "image": "https://images.prom.ua/3295692793_w640_h640_igrovaya-mysh-bloody.jpg"
+        "image": "https://i.pinimg.com/736x/59/90/26/599026094a98479d3df6f60dc19eefaa.jpg"
     },
     {
         "id": "9",
-        "name": "Мышь",
-        "price": 5,
+        "name": "Модернизация тормозной системы",
+        "price": 180,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Подвеска и тормоза",
         "available": true,
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKfrn4AqTssCQA5PWpWek7uoPF7G4uf27wP4OqWM1Vbg&s=10"
+        "image": "https://i.pinimg.com/736x/cb/15/b7/cb15b7df00acc7668144f7f80cfcd271.jpg"
     },
     {
         "id": "10",
-        "name": "Вертолет",
-        "price": 4500,
+        "name": "Полировка кузова",
+        "price": 140,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Детейлинг и защита",
         "available": true,
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDN3ZEPhcgc0uh1qn9HRwYbjLGueXi7ZLeGQJp0KQE1g&s=10"
+        "image": "https://i.pinimg.com/1200x/e9/b8/84/e9b884ff6b80d3145547b637bfa8576a.jpg"
     },
     {
         "id": "11",
-        "name": "Банная Печь",
-        "price": 499,
+        "name": "Нанесение керамического покрытия",
+        "price": 250,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Детейлинг и защита",
         "available": false,
-        "image": "https://ir.ozone.ru/s3/multimedia-1-3/c400/15052481427.jpg"
+        "image": "https://i.pinimg.com/736x/f4/2a/0c/f42a0cf9dff5e39498af208f08ffda33.jpg"
     },
     {
         "id": "12",
-        "name": "Ботинки",
-        "price": 50,
+        "name": "Обслуживание и настройка сцепления",
+        "price": 200,
         "duration": 30,
-        "category": "Спорт",
+        "category": "Трансмиссия",
         "available": false,
-        "image": "https://img.joomcdn.net/60c159dbc7b5a14dffa4d6720351d246ddf864cd_original.jpeg"
+        "image": "https://media.istockphoto.com/id/1707887631/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%80%D1%83%D0%BA%D0%B0-%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%B0%D0%B2%D0%BB%D0%B8%D0%B2%D0%B0%D0%B5%D1%82-%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B4%D0%B8%D1%81%D0%BA-%D1%81%D1%86%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%83-%D1%81%D1%86%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.jpg?s=612x612&w=0&k=20&c=4-D80-D6zSfttnSjaUmascNFnRQeHmlbh5Wr7Ev4tfU="
     }
   ]
 }

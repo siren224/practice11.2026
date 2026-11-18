@@ -27,6 +27,7 @@ function Header() {
                     <div className="hidden md:block">
                             <HeaderActions />
                         </div>
+                        <ThemeToggle />
 
                     <div className="flex items-center gap-2 md:hidden">
                         <Link to="/login" aria-label="Войти" className={iconBtn}>
@@ -38,7 +39,6 @@ function Header() {
                         <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>
                             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                         </button>
-                        <ThemeToggle />
                     </div>
                 </div>
                 {open && (

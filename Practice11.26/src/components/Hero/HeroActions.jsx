@@ -13,7 +13,7 @@ function HeroActions() {
                     transition-colors 
                     hover:bg-primary/85
                     cursor-pointer">
-                    Перейти к товарам 
+                    Записаться онлайн 
                 </button>
             </Link>
 

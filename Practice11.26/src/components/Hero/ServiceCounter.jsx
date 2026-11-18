@@ -10,7 +10,7 @@ function ServiceCounter({ count }) {
             shadow-sm">
                 
             <p className="text-xs text-muted">
-                услуг в каталоге
+                Услуг в каталоге 
             </p>
 
             <span className="mt-1 
