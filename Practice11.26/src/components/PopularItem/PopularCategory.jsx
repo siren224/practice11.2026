@@ -32,7 +32,7 @@ function PopularCategory() {
                 <Link to="/catalog" className="text-sm 
                     text-muted 
                     hover:text-ink">
-                    Весь каталог
+                    Все услуги 
                 </Link>
             </div>
             <div className="grid 

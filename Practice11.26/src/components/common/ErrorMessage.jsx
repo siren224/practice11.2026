@@ -1,7 +1,7 @@
 function ErrorMessage({ message, onRetry }) {
     return (
         <div className="mx-auto max-w-md rounded-2xl border-line border-red-200 bg-red-50 p-6 text-center dark:bg-red-950/40 dark:text-red-300">
-            <p className="font-medium text-red-700">Не удалось загрузить товары</p>
+            <p className="font-medium text-red-700">Не удалось загрузить услуги</p>
             <p className="mt-1 text-sm text-red-600">{message}</p>
             {onRetry && (
                 <button

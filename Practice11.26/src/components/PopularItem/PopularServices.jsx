@@ -57,7 +57,7 @@ function PopulaServices() {
                     ←
                 </button>
                 <div ref={listRef} className="flex 
-                    gap-6 
+                    gap-6
                     overflow-x-auto 
                     snap-x 
                     snap-proximity 

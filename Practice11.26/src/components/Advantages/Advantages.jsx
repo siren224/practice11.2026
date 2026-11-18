@@ -1,9 +1,9 @@
-import { Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { CalendarCheck, Wrench, Gauge } from "lucide-react";
 
 const advantages = [
-    { id: 1, icon: Truck, title: "Доставка 1–3 дня", text: "По всей России, бесплатно от 5 000 ₽" },
-    { id: 2, icon: ShieldCheck, title: "Гарантия качества", text: "Проверяем каждую партию товара" },
-    { id: 3, icon: RotateCcw, title: "Возврат 30 дней", text: "Без вопросов и лишних формальностей" },
+     { id: 1, icon: CalendarCheck, title: "Онлайн-запись 24/7", text: "Услуга, мастер и время за минуту" },
+    { id: 2, icon: Wrench, title: "Мастера по JDM", text: "RB, 2JZ, 4G63, K-серия и роторы" },
+    { id: 3, icon: Gauge, title: "Диагностика и диностенд", text: "Consult, Techstream, HDS, замеры мощности" },
 ];
 
 function Advantages() {
