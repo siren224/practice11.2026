@@ -1,12 +1,12 @@
-import ProductItem from "./ProductItem.jsx";
+import ServiceItem from "./ServiceItem.jsx";
 import {useRef} from "react";
-import { useProducts } from "../../hooks/useProducts.js";
+import { useServices } from "../../hooks/useServices.js";
 
 
-function PopularItems() {
+function PopulaServices() {
     const listRef = useRef(null);
 
-    const { products, loading, error } = useProducts();
+    const { services, loading, error } = useServices();
 
     if (loading) return <p className="py-20 text-center text-gray-500">Загрузка...</p>;
     if (error) return <p className="py-20 text-center text-red-600">Ошибка: {error}</p>;
@@ -42,17 +42,17 @@ function PopularItems() {
                     inset-y-0 
                     left-3.5 
                     z-10 w-12 
-                    bg-white
+                    bg-surface
                     shadow-md 
                     border
-                    border-gray-400
+                    border-line
                     hidden md:flex 
                     items-center 
                     justify-center 
                     cursor-pointer 
                     duration-500
-                    hover:bg-gray-300
-                    hover:border-gray-200
+                    hover:bg-surface-2
+                    hover:border-line
                     active:scale-95">
                     ←
                 </button>
@@ -64,16 +64,16 @@ function PopularItems() {
                     py-2
                     max-w-5xl
                     mx-auto">
-                        {products.map((product) => (
+                        {services.map((service) => (
 
-                        <ProductItem 
-                        name = {product.name}
-                        key = {product.id}
-                        id = {product.id}
-                        image = {product.image}
-                        price = {product.price}
-                        category={product.category}
-                        inStock ={product.inStock}
+                        <ServiceItem 
+                        name = {service.name}
+                        key = {service.id}
+                        id = {service.id}
+                        image = {service.image}
+                        price = {service.price}
+                        category={service.category}
+                        available ={service.available}
                         className="shrink-0 snap-start w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"
                         />
                             
@@ -87,17 +87,17 @@ function PopularItems() {
                     inset-y-0 
                     right-3.5 
                     z-10 w-12 
-                    bg-white
+                    bg-surface
                     shadow-md 
                     border
-                    border-gray-400
+                    border-line
                     hidden md:flex 
                     items-center 
                     justify-center 
                     cursor-pointer 
                     duration-500
-                    hover:bg-gray-300
-                    hover:border-gray-200
+                    hover:bg-surface-2
+                    hover:border-line
                     active:scale-95">
                         →
                 </button>
@@ -106,4 +106,4 @@ function PopularItems() {
     );
 }
 
-export default PopularItems;
+export default PopulaServices;

@@ -1,5 +1,5 @@
 import AccountAction from "./AccountAction.jsx";
-import CartAction from "./CartAction.jsx";
+import BookingAction from "./BookingAction.jsx";
 import Search from "./Search.jsx";
 
 function HeaderActions() {
@@ -13,7 +13,7 @@ function HeaderActions() {
 
             <AccountAction />
 
-            <CartAction count={0}/>
+            <BookingAction count={0}/>
         </div>
     );
 }

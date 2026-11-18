@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
 
-function CartAction({ count }) {
+function BookingAction({ count }) {
     return (
-        <Link to="/cart">
+        <Link to="/booking">
             <button type="button" className="rounded-lg 
-                border border-gray-200 
-                bg-white
+                border border-line 
+                bg-surface
                 px-4 py-2
                 text-sm 
-                text-gray-700 
+                text-ink 
                 transition-colors 
-                hover:bg-gray-50">
+                hover:">
                 Корзина ({count})
             </button>
         </Link>
     );
 }
 
-export default CartAction;
+export default BookingAction;

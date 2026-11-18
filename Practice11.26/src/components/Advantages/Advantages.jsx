@@ -18,14 +18,14 @@ function Advantages() {
                 gap-6
                 rounded-2xl
                 border
-                bg-white
+                bg-surface
                 p-6">
                 {advantages.map((adv) => {
                     const Icon = adv.icon;
                     return (
                         <div key={adv.id} className="flex
                                 gap-3">
-                            <Icon className="w-5 h-5 text-brand shrink-0 mt-0.5" />
+                            <Icon className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                             <div>
                                 <h3 className="font-semibold text-sm">{adv.title}</h3>
                                 <p className="text-sm text-gray-500">{adv.text}</p>

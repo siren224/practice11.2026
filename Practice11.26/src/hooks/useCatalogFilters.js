@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const defaultFilters = { category: "all", min: "", max: "", inStock: false, search: "", sort: "default" };
+const defaultFilters = { category: "all", min: "", max: "", available: false, search: "", sort: "default" };
 
 const sorts = [
     { value: "default", label: "Обычные" },
@@ -18,7 +18,7 @@ function loadFilters() {
     }
 }
 
-export function useCatalogFilters(products) {
+export function useCatalogFilters(services) {
     const [filters, setFilters] = useState(loadFilters);
 
     useEffect(() => {
@@ -28,14 +28,14 @@ export function useCatalogFilters(products) {
     const update = (key, value) => setFilters({ ...filters, [key]: value });
     const reset = () => setFilters(defaultFilters);
 
-    const categories = [...new Set(products.map((p) => p.category))];
+    const categories = [...new Set(services.map((p) => p.category))];
     const query = filters.search.trim().toLowerCase();
 
-    const visible = products
+    const visible = services
         .filter((p) => filters.category === "all" || p.category === filters.category)
         .filter((p) => filters.min === "" || p.price >= Number(filters.min))
         .filter((p) => filters.max === "" || p.price <= Number(filters.max))
-        .filter((p) => !filters.inStock || p.inStock)
+        .filter((p) => !filters.available || p.available)
         .filter((p) => p.name.toLowerCase().includes(query))
         .sort((a, b) => {
             if (filters.sort === "alphabet") return a.name.localeCompare(b.name, "ru");

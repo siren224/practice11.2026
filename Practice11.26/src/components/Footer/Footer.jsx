@@ -8,13 +8,13 @@ const columns = [
         { label: "Скидки", to: "/catalog"}, 
     ]},
     { id: 2, title: "Покупателям", links: [
-        { label: "Корзина", to: "/cart" },
+        { label: "Корзина", to: "/booking" },
         { label: "Вход", to: "/login" },
         { label: "Регистрция", to: "/login" },
     ]},
     { id: 3, title: "Магазин", links: [
         { label: "Админ-панель", to: "/admin" },
-        { label: "Упраавление товарами", to: "/admin/products" },
+        { label: "Упраавление товарами", to: "/admin/services" },
         { label: "Категории", to: "/admin/categories" },
     ]},
 ];

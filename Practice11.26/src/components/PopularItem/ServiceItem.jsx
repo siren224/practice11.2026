@@ -1,9 +1,9 @@
 import { ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 
-function ProductItem({ image, name, price, id, category, inStock = true, className = "" }) {
+function ServiceItem({ image, name, price, id, category, available = true, className = "" }) {
     return (
-        <div className={`group rounded-2xl bg-white shadow-sm overflow-hidden ${className}`}>
+        <div className={`group rounded-2xl bg-surface shadow-sm overflow-hidden ${className}`}>
             <div className="relative aspect-square overflow-hidden">
                 <img 
                     src={image} 
@@ -14,11 +14,11 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                         transition-transform 
                         duration-500 
                         group-hover:scale-107 
-                        ${!inStock ? "grayscale opacity-60" : ""
+                        ${!available ? "grayscale opacity-60" : ""
                     }`}
                 />
-                 {!inStock && (
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-gray-700">
+                 {!available && (
+                    <span className="absolute left-3 top-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-medium text-ink">
                         Нет свободных слотов
                     </span>
                  )}
@@ -37,39 +37,39 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                     <div className="flex 
                         items-center 
                         justify-between">
-                        <span className={`font-bold ${!inStock ? "text-gray-400" : ""}`}>
+                        <span className={`font-bold ${!available ? "text-muted" : ""}`}>
                             {price.toLocaleString("ru-RU")} ₽
                         </span>
 
                         <span className="flex items-center gap-1.5 text-xs text-gray-600">
                             
-                            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-purple" : "bg-gray-300"}`} />
-                                {inStock ? "Доступна запись" : "Нет свободных слотов"}
+                            <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-accent" : "bg-gray-300"}`} />
+                                {available ? "Доступна запись" : "Нет свободных слотов"}
                         </span>
                     </div>
 
                     <div className="flex gap-2 mt-2">
-                    <Link to={`/product/${id}`} className="flex-1 
+                    <Link to={`/service/${id}`} className="flex-1 
                         rounded-lg 
                         border 
-                        bg-white 
+                        bg-surface 
                         py-2 
                         text-sm 
                         cursor-pointer 
-                        hover:bg-gray-100 
+                        hover:bg-surface-2 
                         transition
                         text-center">
                         Подробнее
                     </Link>
                     <button 
-                        disabled={!inStock}
+                        disabled={!available}
                         className="flex 
                             flex-1 
                             items-center 
                             justify-center 
                             gap-1.5 
                             rounded-lg 
-                            bg-brand
+                            bg-primary
                             py-2 
                             text-sm 
                             text-white 
@@ -78,12 +78,12 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
                             hover:opacity-90 
                             active:scale-95
                             disabled:cursor-not-allowed 
-                            disabled:bg-gray-200 
+                            disabled:bg-surface-2 
                             disabled:text-gray-500 
                             disabled:hover:opacity-100 
                             disabled:active:scale-100">
                             <ShoppingBag className="w-4 h-4" />
-                            {inStock ? "Записаться" : "Недоступно"}
+                            {available ? "Записаться" : "Недоступно"}
                     </button>
                 </div>
             </div>
@@ -91,4 +91,4 @@ function ProductItem({ image, name, price, id, category, inStock = true, classNa
     );
 }
 
-export default ProductItem;
+export default ServiceItem;

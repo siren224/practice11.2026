@@ -10,7 +10,7 @@ function Brand({ name }) {
                     items-center 
                     justify-center 
                     rounded-lg 
-                    bg-brand
+                    bg-primary
                     text-sm 
                     font-semibold 
                     text-white">
@@ -21,7 +21,7 @@ function Brand({ name }) {
                     font-semibold 
                     uppercase 
                     tracking-[0.2em] 
-                    text-gray-900">
+                    text-ink">
                     {name}
                 </span>
             </div>

@@ -6,15 +6,16 @@ import HeaderActions from "./HeaderActions.jsx";
 import Brand from "./Brand.jsx";
 import Search from "./Search.jsx";
 import NavItem from "./NavItem.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
-const iconBtn = "flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white cursor-pointer hover:bg-gray-50 transition";
+const iconBtn = "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface cursor-pointer hover: transition";
 
 function Header() {
     const [open, setOpen] = useState(false);
     const close = () => setOpen(false);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-gray-200 bg-white md:bg-white/80 backdrop-blur-md">
+        <header className="sticky top-0 z-50 border-b border-line bg-surface md:bg-surface/80 backdrop-blur-md">
             <div className="mx-auto max-w-6xl px-6 py-3">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-8">
@@ -31,12 +32,13 @@ function Header() {
                         <Link to="/login" aria-label="Войти" className={iconBtn}>
                             <User className="h-5 w-5" />
                         </Link>
-                        <Link to="/cart" aria-label="Корзина" className={iconBtn}>
+                        <Link to="/booking" aria-label="Корзина" className={iconBtn}>
                             <ShoppingBag className="h-5 w-5 cursor-pointer" />
                         </Link>
                         <button onClick={() => setOpen(!open)} aria-label="Меню" className={iconBtn}>
                             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                         </button>
+                        <ThemeToggle />
                     </div>
                 </div>
                 {open && (

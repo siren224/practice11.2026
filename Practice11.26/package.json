@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "server": "json-server  db.json5 -p 3001",
+    "server": "json-server db.json5 -p 3001",
     "lint": "eslint .",
     "preview": "vite preview"
   },

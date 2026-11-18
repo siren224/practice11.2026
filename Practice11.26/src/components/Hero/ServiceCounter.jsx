@@ -1,11 +1,11 @@
-function ProductCounter({ count }) {
+function ServiceCounter({ count }) {
     return (
         <div className="absolute 
             -bottom-4 
             left-5 
             rounded-xl 
-            border border-gray-200 
-            bg-white 
+            border border-line 
+            bg-surface 
             px-4 py-3 
             shadow-sm">
                 
@@ -17,11 +17,11 @@ function ProductCounter({ count }) {
                 block 
                 text-xl 
                 font-medium 
-                text-gray-900">
+                text-ink">
                 {count}
             </span>
         </div>
     );
 }
 
-export default ProductCounter; 
+export default ServiceCounter; 

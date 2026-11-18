@@ -9,11 +9,11 @@ function NavItem({ label, path, vertical = false, onClick }) {
             className={({ isActive }) =>
                 vertical ? `rounded-lg px-3 py-3 text-sm transition-colors
                     ${
-                        isActive ? "bg-stone-100 text-gray-950" : "text-gray-600 hover:bg-stone-50"
+                        isActive ? "bg-surface-2 text-ink" : "text-gray-600 hover:bg-surface-2"
                     }`
                     : `text-sm transition-colors 
                     ${
-                        isActive ? "text-gray-950" : "text-gray-600 hover:text-gray-950"
+                        isActive ? "text-ink" : "text-gray-600 hover:text-ink"
                     }`
                 }>
             {label}

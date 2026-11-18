@@ -1,6 +1,6 @@
 import Hero from "../Hero/Hero.jsx";
 import PopularCategory from "../PopularItem/PopularCategory.jsx";
-import PopularItems from "../PopularItem/PopularServices.jsx";
+import PopulaServices from "../PopularItem/PopularServices.jsx";
 import Advantages from "../Advantages/Advantages.jsx";
 
 function HomePage() {
@@ -8,7 +8,7 @@ function HomePage() {
         <div>
             <Hero />
             <PopularCategory />
-            <PopularItems />
+            <PopulaServices />
             <Advantages />
         </div>
     );

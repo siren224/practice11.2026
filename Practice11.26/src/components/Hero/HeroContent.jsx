@@ -22,7 +22,7 @@ function HeroContent({
                 font-medium
                 leading-[1.05] 
                 tracking-tight 
-                text-gray-950">
+                text-ink">
                 {title}
             </h1>
 

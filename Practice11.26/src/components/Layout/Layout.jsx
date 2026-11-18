@@ -7,8 +7,8 @@ function Layout() {
         <div className="min-h-screen 
         flex
         flex-col
-        bg-white 
-        text-gray-900">
+        bg-page 
+        text-ink">
         <Header />
             <main className="flex-1">
                 <Outlet />

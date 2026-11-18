@@ -1,4 +1,4 @@
-import ProductCategory from "./ProductCategory";
+import ServiceCategory from "./ServiceCategory";
 import { Link } from "react-router-dom";
 
 const category = [
@@ -40,7 +40,7 @@ function PopularCategory() {
                 md:grid-cols-4 
                 gap-4">
                 {category.map((category) => (
-                    <ProductCategory 
+                    <ServiceCategory 
                         key = {category.id}
                         name = {category.name}
                         image = {category.image}

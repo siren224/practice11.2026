@@ -5,13 +5,13 @@ function HeroActions() {
         <div className="mt-8 flex items-center gap-3">
             <Link to="/catalog">
                 <button type="button" className="rounded-lg
-                    bg-brand
+                    bg-primary
                     px-6 py-3 
                     text-sm 
                     font-medium
                     text-white 
                     transition-colors 
-                    hover:bg-brand/85
+                    hover:bg-primary/85
                     cursor-pointer">
                     Перейти к товарам 
                 </button>
@@ -20,15 +20,15 @@ function HeroActions() {
             <Link to="/admin">
                 <button type="button" className="rounded-lg 
                     border 
-                    border-gray-200 
-                    bg-white 
+                    border-line 
+                    bg-surface 
                     px-6 py-3 
                     text-sm 
                     font-medium 
-                    text-gray-800 
+                    text-ink 
                     transition-colors
                     cursor-pointer
-                    hover:bg-gray-150
+                    hover:bg-surface-2
                     hover:border-gray-350">
                     Админ-панель
                 </button>

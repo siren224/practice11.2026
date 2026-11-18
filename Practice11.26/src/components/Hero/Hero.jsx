@@ -3,7 +3,7 @@ import HeroMedia from "./HeroMedia.jsx";
 
 function Hero() {
     return (
-        <section className="bg-white">
+        <section className="bg-surface">
             <div className="mx-auto 
                 grid max-w-6xl 
                 grid-cols-1
@@ -20,7 +20,7 @@ function Hero() {
 
                 <HeroMedia
                     image="src\assets\MidNight.png  "
-                    productCount={9}
+                    serviceCount={9}
                 />
             </div>
         </section>

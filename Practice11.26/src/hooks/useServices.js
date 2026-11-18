@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { getProducts } from "../api/productsApi.js";
+import { getServices } from "../api/servicesApi.js";
 
-export function useProducts() {
-    const [products, setProducts] = useState([]);
+export function useServices() {
+    const [services, setServices] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [attempt, setAttempt] = useState(0);
@@ -10,13 +10,13 @@ export function useProducts() {
     useEffect(() => {
         setLoading(true);
         setError(null);
-        getProducts()
-            .then(setProducts)
+        getServices()
+            .then(setServices)
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     }, [attempt]);
 
     const reload = () => setAttempt((n) => n + 1);
 
-    return { products, loading, error, reload };
+    return { services, loading, error, reload };
 }

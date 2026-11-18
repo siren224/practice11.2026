@@ -1,10 +1,10 @@
-function ProductCategory ( {id, image, name}) {
+function ServiceCategory ( {id, image, name}) {
     return (
         <div key={id}
                         className="group
                         rounded-xl
                         border
-                        bg-white 
+                        bg-surface 
                         overflow-hidden
                         cursor-pointer 
                         hover:shadow-md 
@@ -33,4 +33,4 @@ function ProductCategory ( {id, image, name}) {
     );
 }
 
-export default ProductCategory;
+export default ServiceCategory;

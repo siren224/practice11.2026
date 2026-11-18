@@ -7,9 +7,9 @@ function AccountAction(){
                 className="rounded-lg 
                 px-3 py-2 
                 text-sm
-                text-gray-700 
+                text-ink 
                 transition-colors 
-                hover:bg-gray-100">
+                hover:bg-surface-2">
                 Войти
             </button>
         </Link>
