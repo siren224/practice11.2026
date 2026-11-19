@@ -21,7 +21,7 @@ function Hero() {
 
                 <HeroMedia
                     image={heroImage}
-                    serviceCount={9}
+                    serviceCount={12}
                 />
             </div>
         </section>
