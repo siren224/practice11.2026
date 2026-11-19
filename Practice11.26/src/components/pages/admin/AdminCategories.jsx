@@ -1,5 +1,8 @@
-function AdminCategories () {
-    return <h1>Админ категории</h1>
+import { useCategories } from "../../../hooks/useCategories.js";
+
+function AdminCategories() {
+    const { categories } = useCategories();
+    return <pre>{JSON.stringify(categories, null, 2)}</pre>;
 }
 
 export default AdminCategories;

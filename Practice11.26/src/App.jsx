@@ -11,6 +11,7 @@ import AdminCategories from "./components/pages/admin/AdminCategories.jsx";
 import AdminDashboard from "./components/pages/admin/AdminDashboard.jsx";
 import AdminServiceForm from "./components/pages/admin/AdminServiceForm.jsx";
 import AdminServices from "./components/pages/admin/AdminServices.jsx";
+import AdminBookings from "./components/pages/admin/AdminBookings.jsx";
 
 function App() {
     return (
@@ -29,6 +30,7 @@ function App() {
             <Route path="services/new" element={<AdminServiceForm />} />
             <Route path="services/:id/edit" element={<AdminServiceForm />} />
             <Route path="categories" element={<AdminCategories />} />
+            <Route path="bookings" element={<AdminBookings />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
