@@ -10,7 +10,7 @@ export function useCategories() {
     useEffect(() => {
         setLoading(true);
         setError(null);
-        geteCategories()
+        getCategories()
             .then(setCategories)
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
