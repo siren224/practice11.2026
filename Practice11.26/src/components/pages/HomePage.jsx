@@ -4,14 +4,14 @@ import PopulaServices from "../PopularItem/PopularServices.jsx";
 import Advantages from "../Advantages/Advantages.jsx";
 
 function HomePage() {
-    return (
-        <div>
-            <Hero />
-            <PopularCategory />
-            <PopulaServices />
-            <Advantages />
-        </div>
-    );
+  return (
+    <div>
+      <Hero />
+      <PopularCategory />
+      <PopulaServices />
+      <Advantages />
+    </div>
+  );
 }
 
 export default HomePage;

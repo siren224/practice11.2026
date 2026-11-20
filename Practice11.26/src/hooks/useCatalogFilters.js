@@ -1,48 +1,63 @@
 import { useState, useEffect } from "react";
 
-const defaultFilters = { category: "all", min: "", max: "", available: false, search: "", sort: "default" };
+const defaultFilters = {
+  category: "all",
+  min: "",
+  max: "",
+  available: false,
+  search: "",
+  sort: "default",
+};
 
 const sorts = [
-    { value: "default", label: "Обычные" },
-    { value: "alphabet", label: "По алфавиту" },
-    { value: "cheap", label: "Дешевле" },
-    { value: "expensive", label: "Дороже" },
+  { value: "default", label: "Обычные" },
+  { value: "alphabet", label: "По алфавиту" },
+  { value: "cheap", label: "Дешевле" },
+  { value: "expensive", label: "Дороже" },
 ];
 
 function loadFilters() {
-    try {
-        const filters = { ...defaultFilters, ...JSON.parse(localStorage.getItem("catalogFilters")) };
-        return sorts.some((s) => s.value === filters.sort) ? filters : { ...filters, sort: "default" };
-    } catch {
-        return defaultFilters;
-    }
+  try {
+    const filters = {
+      ...defaultFilters,
+      ...JSON.parse(localStorage.getItem("catalogFilters")),
+    };
+    return sorts.some((s) => s.value === filters.sort)
+      ? filters
+      : { ...filters, sort: "default" };
+  } catch {
+    return defaultFilters;
+  }
 }
 
 export function useCatalogFilters(services) {
-    const [filters, setFilters] = useState(loadFilters);
+  const [filters, setFilters] = useState(loadFilters);
 
-    useEffect(() => {
-        localStorage.setItem("catalogFilters", JSON.stringify(filters));
-    }, [filters]);
+  useEffect(() => {
+    localStorage.setItem("catalogFilters", JSON.stringify(filters));
+  }, [filters]);
 
-    const update = (key, value) => setFilters({ ...filters, [key]: value });
-    const reset = () => setFilters(defaultFilters);
+  const update = (key, value) => setFilters({ ...filters, [key]: value });
+  const reset = () => setFilters(defaultFilters);
 
-    const categories = [...new Set(services.map((p) => p.category))];
-    const query = filters.search.trim().toLowerCase();
+  const categories = [...new Set(services.map((p) => p.category))];
+  const query = filters.search.trim().toLowerCase();
 
-    const visible = services
-        .filter((p) => filters.category === "all" || p.category === filters.category)
-        .filter((p) => filters.min === "" || p.price >= Number(filters.min))
-        .filter((p) => filters.max === "" || p.price <= Number(filters.max))
-        .filter((p) => !filters.available || p.available)
-        .filter((p) => p.name.toLowerCase().includes(query))
-        .sort((a, b) => {
-            if (filters.sort === "alphabet") return a.name.localeCompare(b.name, "ru");
-            if (filters.sort === "cheap") return a.price - b.price;
-            if (filters.sort === "expensive") return b.price - a.price;
-            return 0;
-        });
+  const visible = services
+    .filter(
+      (p) => filters.category === "all" || p.category === filters.category,
+    )
+    .filter((p) => filters.min === "" || p.price >= Number(filters.min))
+    .filter((p) => filters.max === "" || p.price <= Number(filters.max))
+    .filter((p) => !filters.available || p.available)
+    .filter((p) => p.name.toLowerCase().includes(query))
+    .sort((a, b) => {
+      if (filters.sort === "alphabet")
+        return a.name.localeCompare(b.name, "ru");
+      if (filters.sort === "cheap") return a.price - b.price;
+      if (filters.sort === "expensive") return b.price - a.price;
+      return 0;
+    });
 
-    return { filters, update, reset, categories, sorts, visible };
+  return { filters, update, reset, categories, sorts, visible };
 }

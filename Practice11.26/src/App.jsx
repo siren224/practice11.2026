@@ -14,28 +14,28 @@ import AdminServices from "./components/pages/admin/AdminServices.jsx";
 import AdminBookings from "./components/pages/admin/AdminBookings.jsx";
 
 function App() {
-    return (
-        <Routes>
-        <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/catalog" element={<CatalogPage />} />
-            <Route path="/service/:id" element={<ServicePage />} />
-            <Route path="/booking" element={<BookingPage />} />
-            <Route path="/login" element={<LoginPage />} />
-        </Route>
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/service/:id" element={<ServicePage />} />
+        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
 
-        <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="services" element={<AdminServices />} />
-            <Route path="services/new" element={<AdminServiceForm />} />
-            <Route path="services/:id/edit" element={<AdminServiceForm />} />
-            <Route path="categories" element={<AdminCategories />} />
-            <Route path="bookings" element={<AdminBookings />} />
-        </Route>
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="services" element={<AdminServices />} />
+        <Route path="services/new" element={<AdminServiceForm />} />
+        <Route path="services/:id/edit" element={<AdminServiceForm />} />
+        <Route path="categories" element={<AdminCategories />} />
+        <Route path="bookings" element={<AdminBookings />} />
+      </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-    );
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
 }
 
 export default App;

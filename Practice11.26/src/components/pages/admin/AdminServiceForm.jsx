@@ -1,5 +1,5 @@
-function AdminServiceForm () {
-    return <h1>Админ Панель</h1>
+function AdminServiceForm() {
+  return <h1>Админ Панель</h1>;
 }
 
 export default AdminServiceForm;
