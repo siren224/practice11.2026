@@ -2,17 +2,22 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import ErrorMessage from "../../common/ErrorMessage.jsx";
 import CategoriesTable from "../../Admin/CategoriesTable.jsx";
-import CategoryForm from "../../../assets/CategoryForm.jsx";
+import CategoryForm from "../../Admin/CategoryForm.jsx";
 import ConfirmDialog from "../../Admin/ConfirmDialog.jsx";
-import { deleteCategory } from "../../../api/categoriesApi.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useServices } from "../../../hooks/useServices.js";
-import { createCategory } from "../../../api/categoriesApi.js";
-import { updateCategory } from "../../../api/categoriesApi.js";
 import { updateServices } from "../../../api/servicesApi.js";
 
 function AdminCategories() {
-  const { categories, loading, error, reload } = useCategories();
+  const {
+    categories,
+    loading,
+    error,
+    reload,
+    addCategory,
+    renameCategory,
+    removeCategory,
+  } = useCategories();
   const { services, reload: reloadServices } = useServices();
   const [toDelete, setToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState("");
@@ -28,9 +33,8 @@ function AdminCategories() {
       return setDeleteError("В категории есть услуги, удалить нельзя");
     }
     try {
-      await deleteCategory(toDelete.id);
+      await removeCategory(toDelete.id);
       if (form?.id === toDelete.id) setForm(null);
-      reload();
       setToDelete(null);
     } catch (err) {
       setDeleteError(err.message);
@@ -39,18 +43,17 @@ function AdminCategories() {
 
   async function handleSave(name) {
     if (form.id) {
-      await updateCategory(form.id, name);
-      if ((name !== form, name)) {
+      await renameCategory(form.id, name);
+      if (name !== form.name) {
         const affected = services.filter((s) => s.category === form.name);
         await Promise.all(
           affected.map((s) => updateServices(s.id, { category: name })),
         );
+        reloadServices();
       }
     } else {
-      await createCategory(name);
+      await addCategory(name);
     }
-    reload();
-    reloadServices();
     setForm(null);
   }
 
@@ -84,7 +87,7 @@ function AdminCategories() {
         />
       )}
       <div className="mt-6">
-        {loading && <p className="text-mited">Загрузка...</p>}
+        {loading && <p className="text-muted">Загрузка...</p>}
 
         {error && (
           <ErrorMessage
