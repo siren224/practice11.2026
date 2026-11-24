@@ -4,6 +4,7 @@ import StatCard from "../../Admin/StatCard.jsx";
 import BarChart from "../../Admin/BarChart.jsx";
 import RecentBookings from "../../Admin/RecentBookings.jsx";
 import BookingStats from "../../Admin/BookingStats.jsx";
+import AvailabilityCard from "../../Admin/AvailabilityCard.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";
@@ -31,8 +32,7 @@ function AdminDashboard() {
   const avgPrice = total
     ? Math.round(services.reduce((sum, s) => sum + s.price, 0) / total)
     : 0;
-  const priceOf = (b) =>
-    services.find((s) => s.id === b.servicesId)?.price ?? 0;
+  const priceOf = (b) => services.find((s) => s.id === b.serviceId)?.price ?? 0;
   const sum = (list) => list.reduce((total, b) => total + priceOf(b), 0);
 
   const revenue = sum(bookings.filter((b) => b.status === "done"));
@@ -76,15 +76,21 @@ function AdminDashboard() {
         <StatCard label="Мастеров" value={show(busyCount)} icon={Users} />
       </div>
       {!loading && !error && (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
-          <BarChart title="Услуги по категориям" data={chartData} />
-          <RecentBookings bookings={bookings} services={services} />
-          <BookingStats
-            bookings={bookings}
-            revenue={revenue}
-            expected={expected}
-          />
-        </div>
+        <>
+          <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
+            <BarChart title="Услуги по категориям" data={chartData} />
+            <AvailabilityCard available={availableCount} busy={busyCount} />
+          </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
+            <RecentBookings bookings={bookings} services={services} />
+            <BookingStats
+              bookings={bookings}
+              revenue={revenue}
+              expected={expected}
+            />
+          </div>
+        </>
       )}
     </div>
   );
