@@ -3,7 +3,9 @@ import BookingsTable from "../../Admin/BookingsTable.jsx";
 import BookingFilters from "../../Admin/BookingFilters.jsx";
 import { useBookings } from "../../../hooks/useBookings.js";
 import { useServices } from "../../../hooks/useServices.js";
-import { useBookingFilters } from "../../../hooks/useBookingService.js";
+import { useBookingFilters } from "../../../hooks/useBookingFilters.js";
+import { useState } from "react";
+import { statuses } from "../../Admin/bookingStatuses.js";
 
 function AdminBookings() {
   const {
@@ -11,6 +13,7 @@ function AdminBookings() {
     loading: bLoading,
     error: bError,
     reload: reloadBookings,
+    changeStatus,
   } = useBookings();
   const {
     services,
@@ -24,12 +27,27 @@ function AdminBookings() {
     services,
   );
 
+  const [busyId, setBusyId] = useState(null);
+  const [actionError, setActionError] = useState("");
+
   const loading = bLoading || sLoading;
   const error = bError || sError;
   const retry = () => {
     reloadBookings();
     reloadServices();
   };
+
+  async function handleAction(booking) {
+    setBusyId(booking, id);
+    setActionError("");
+    try {
+      await changeStatus(booking.id, statuses[booking.status].next);
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   return (
     <div>
@@ -55,8 +73,16 @@ function AdminBookings() {
             <p className="my-3 text-sm text-muted">
               Найдено: <b>{visible.length}</b> из {bookings.length}
             </p>
+            {actionError && (
+              <p className="mb-3 text-sm text-red-500">{actionError}</p>
+            )}
             {visible.length > 0 ? (
-              <BookingsTable bookings={visible} services={services} />
+              <BookingsTable
+                bookings={visible}
+                services={services}
+                onAction={handleAction}
+                busyId={busyId}
+              />
             ) : (
               <p className="py-10 text-center text-muted">
                 Ничего не найдено.{" "}

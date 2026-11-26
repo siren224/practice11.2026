@@ -1,6 +1,6 @@
 import { statuses } from "./bookingStatuses.js";
 
-function StatusBage({ status }) {
+function StatusBadge({ status }) {
   const st = statuses[status] ?? {
     label: status,
     cls: "bg-surface-2 text-muted",
@@ -14,4 +14,4 @@ function StatusBage({ status }) {
   );
 }
 
-export default StatusBage;
+export default StatusBadge;

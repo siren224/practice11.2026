@@ -18,5 +18,10 @@ export function useBookings() {
 
   const reload = () => setAttempt((n) => n + 1);
 
-  return { bookings, loading, error, reload };
+  const changeStatus = async (id, status) => {
+    const updated = await updateBookingStatus(id, status);
+    setBookings((prev) => prev.map((b) => (b.id === id ? updated : b)));
+  };
+
+  return { bookings, loading, error, reload, changeStatus };
 }

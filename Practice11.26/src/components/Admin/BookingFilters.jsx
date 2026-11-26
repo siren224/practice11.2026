@@ -3,7 +3,7 @@ import { statuses } from "./bookingStatuses.js";
 
 const tabs = [
   ["all", "Все"],
-  ...Object.entries(statuses).map(([Key, s]) => [Key, s.label]),
+  ...Object.entries(statuses).map(([key, s]) => [key, s.label]),
 ];
 
 function BookingFilters({ filters, onChange, onReset }) {
