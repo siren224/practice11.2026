@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCategories } from "../../../hooks/useCategories";
 import { createService } from "../../../api/servicesApi";
+import { useServices } from "../../../hooks/useServices";
 
 const emptyForm = {
   name: "",
@@ -13,8 +14,8 @@ const emptyForm = {
   available: true,
 };
 
-const input =
-  "w-full rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-sm outline-none transition focus:border-primary";
+const base =
+  "w-full rounded-xl border bg-surface-2 px-4 py-2.5 text-sm outline-none transition";
 
 function Field({ label, error, children }) {
   return (
@@ -30,11 +31,27 @@ function Field({ label, error, children }) {
 
 function validate(f) {
   const e = {};
-  if (!f.name.trim()) e.name = "Введите название";
+  const name = f.name.trim();
+  if (!name) e.name = "Введите название";
+  else if (name.length < 3) e.name = "Минимум 3 символа";
+  else if (name.length > 60) e.name = "Не длиннее 60 символов";
+  else if (takenNames.includes(name.toLowerCase()))
+    e.name = "Такая услуга уже есть";
+
   if (!f.category) e.category = "Выберите категорию";
-  if (!(Number(f.price) > 0)) e.price = "Цена должна быть больше 0";
+
+  const price = Number(f.price);
+  if (!(price > 0)) e.price = "Цена должна быть больше 0";
+  else if (price > 1000000) e.price = "Слишком большая цена";
+
   const d = Number(f.duration);
   if (!Number.isInteger(d) || d <= 0) e.duration = "Целое число минут больше 0";
+  else if (d > 1440) e.duration = "Не больше 1440 мин (сутки)";
+
+  const img = f.image.trim();
+  if (img && !/^(https?:\/\/|\/)/.test(img))
+    e.image = "Ссылка должна начинатться с http:// или https://";
+
   return e;
 }
 
@@ -45,11 +62,20 @@ function AdminServiceForm() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
 
+  const fieldClass = (name) =>
+    `${base} ${errors[name] ? "border-red-500" : "border-line focus:border-primary"}`;
+
+  const { services, reload } = useServices();
+  const takenNames = services.map((s) => s.name.toLowerCase());
+
   async function handleSubmit(e) {
-    e.preventDefault();
-    const found = validate(form);
+    const found = validate(form, takenNames);
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    const first = Object.keys(found)[0];
+    if (first) {
+      e.currentTarget.elements[first]?.focus();
+      return;
+    }
 
     setSaving(true);
     setMessage(null);
@@ -63,6 +89,7 @@ function AdminServiceForm() {
         image: form.image.trim(),
         available: form.available,
       });
+      reload();
       setForm(emptyForm);
       setMessage({ ok: true, text: "Услуга добавлена" });
     } catch (err) {
@@ -74,8 +101,16 @@ function AdminServiceForm() {
 
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
-    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
-    setErrors({ ...errors, [name]: undefined });
+    const next = { ...form, [name]: type === "checkbox" ? checked : value };
+    setForm(next);
+    if (errors[name])
+      setErrors({ ...errors, [name]: validate(next, takenNames)[name] });
+  };
+
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    if (!name) return;
+    setErrors({ ...errors, [name]: validate(next, takenNames)[name] });
   };
 
   return (
@@ -87,6 +122,8 @@ function AdminServiceForm() {
 
       <form
         onSubmit={handleSubmit}
+        onBlur={handleBlur}
+        noValidate
         className="mt-6 max-w-xl space-y-4 rounded-2xl border border-line bg-surface p-5"
       >
         <Field label="Наименование" error={errors.name}>
@@ -94,7 +131,7 @@ function AdminServiceForm() {
             name="name"
             value={form.name}
             onChange={handleChange}
-            className={input}
+            className={fieldClass("name")}
             placeholder="Например, Чип-тюнинг Stage 2"
           />
         </Field>
@@ -104,7 +141,7 @@ function AdminServiceForm() {
             name="category"
             value={form.category}
             onChange={handleChange}
-            className={input}
+            className={fieldClass("category")}
           >
             <option value="">Выберите категорию</option>
             {categories.map((c) => (
@@ -123,7 +160,7 @@ function AdminServiceForm() {
               min="0"
               value={form.price}
               onChange={handleChange}
-              className={input}
+              className={fieldClass("price")}
               placeholder="100$"
             />
           </Field>
@@ -134,7 +171,7 @@ function AdminServiceForm() {
               min="0"
               value={form.duration}
               onChange={handleChange}
-              className={input}
+              className={fieldClass("duration")}
               placeholder="60"
             />
           </Field>
@@ -146,7 +183,7 @@ function AdminServiceForm() {
             rows="3"
             value={form.description}
             onChange={handleChange}
-            className={input}
+            className={fieldClass("description")}
             placeholder="Коротко о том, что входит в услугу"
           />
 
@@ -171,7 +208,7 @@ function AdminServiceForm() {
             name="image"
             value={form.image}
             onChange={handleChange}
-            className={input}
+            className={fieldClass("image")}
             placeholder="https://..."
           />
         </Field>
