@@ -10,9 +10,11 @@ const emptyForm = {
   duration: "",
   description: "",
   image: "",
+  available: true,
 };
 
-const input = "w-full rounded-xl bg-surface px-4 py-2.5 text-sm outline-none";
+const input =
+  "w-full rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-sm outline-none transition focus:border-primary";
 
 function Field({ label, error, children }) {
   return (
@@ -43,7 +45,7 @@ function AdminServiceForm() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
 
-  async function handleeSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const found = validate(form);
     setErrors(found);
@@ -58,7 +60,8 @@ function AdminServiceForm() {
         price: Number(form.price),
         duration: Number(form.duration),
         description: form.description.trim(),
-        available: true,
+        image: form.image.trim(),
+        available: form.available,
       });
       setForm(emptyForm);
       setMessage({ ok: true, text: "Услуга добавлена" });
@@ -69,8 +72,11 @@ function AdminServiceForm() {
     }
   }
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, type, value, checked } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    setErrors({ ...errors, [name]: undefined });
+  };
 
   return (
     <div>
@@ -118,6 +124,7 @@ function AdminServiceForm() {
               value={form.price}
               onChange={handleChange}
               className={input}
+              placeholder="100$"
             />
           </Field>
           <Field label="Длительность, мин" error={errors.duration}>
@@ -128,6 +135,7 @@ function AdminServiceForm() {
               value={form.duration}
               onChange={handleChange}
               className={input}
+              placeholder="60"
             />
           </Field>
         </div>
@@ -139,7 +147,23 @@ function AdminServiceForm() {
             value={form.description}
             onChange={handleChange}
             className={input}
+            placeholder="Коротко о том, что входит в услугу"
           />
+
+          <p className="mt-1 text-right text-xs text-muted">
+            {form.description.length} / 300
+          </p>
+
+          <label className="flex cursor-pointer items-center gap-3 text-sm">
+            <input
+              type="checkbox"
+              name="available"
+              checked={form.available}
+              onChange={handleChange}
+              className="h-4 w-4 accent-primary"
+            />
+            Доступна для записи
+          </label>
         </Field>
 
         <Field label="Ссылка на фото (необязательно)">
