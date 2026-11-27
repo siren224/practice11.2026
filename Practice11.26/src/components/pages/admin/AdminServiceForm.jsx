@@ -1,5 +1,175 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useCategories } from "../../../hooks/useCategories";
+import { createService } from "../../../api/servicesApi";
+
+const emptyForm = {
+  name: "",
+  category: "",
+  price: "",
+  duration: "",
+  description: "",
+  image: "",
+};
+
+const input = "w-full rounded-xl bg-surface px-4 py-2.5 text-sm outline-none";
+
+function Field({ label, error, children }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-medium">{label}</span>
+      {children}
+      {error && (
+        <span className="mt-1 block text-xs text-red-500">{error}</span>
+      )}
+    </label>
+  );
+}
+
+function validate(f) {
+  const e = {};
+  if (!f.name.trim()) e.name = "Введите название";
+  if (!f.category) e.category = "Выберите категорию";
+  if (!(Number(f.price) > 0)) e.price = "Цена должна быть больше 0";
+  const d = Number(f.duration);
+  if (!Number.isInteger(d) || d <= 0) e.duration = "Целое число минут больше 0";
+  return e;
+}
+
 function AdminServiceForm() {
-  return <h1>Админ Панель</h1>;
+  const { categories } = useCategories();
+  const [form, setForm] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  async function handleeSubmit(e) {
+    e.preventDefault();
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    setSaving(true);
+    setMessage(null);
+    try {
+      await createService({
+        name: form.name.trim(),
+        category: form.category,
+        price: Number(form.price),
+        duration: Number(form.duration),
+        description: form.description.trim(),
+        available: true,
+      });
+      setForm(emptyForm);
+      setMessage({ ok: true, text: "Услуга добавлена" });
+    } catch (err) {
+      setMessage({ ok: false, text: err.message });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  return (
+    <div>
+      <Link to="/admin/services" className="text-sm text-muted hover:text-ink">
+        ← К услугам
+      </Link>
+      <h1 className="mt-2 text-3xl font-semibold">Новая услуга</h1>
+
+      <form
+        onSubmit={handleSubmit}
+        className="mt-6 max-w-xl space-y-4 rounded-2xl border border-line bg-surface p-5"
+      >
+        <Field label="Наименование" error={errors.name}>
+          <input
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            className={input}
+            placeholder="Например, Чип-тюнинг Stage 2"
+          />
+        </Field>
+
+        <Field label="Категория" error={errors.category}>
+          <select
+            name="category"
+            value={form.category}
+            onChange={handleChange}
+            className={input}
+          >
+            <option value="">Выберите категорию</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.name}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Стоимость, $" error={errors.price}>
+            <input
+              name="price"
+              type="number"
+              min="0"
+              value={form.price}
+              onChange={handleChange}
+              className={input}
+            />
+          </Field>
+          <Field label="Длительность, мин" error={errors.duration}>
+            <input
+              name="duration"
+              type="number"
+              min="0"
+              value={form.duration}
+              onChange={handleChange}
+              className={input}
+            />
+          </Field>
+        </div>
+
+        <Field label="Описание">
+          <textarea
+            name="description"
+            rows="3"
+            value={form.description}
+            onChange={handleChange}
+            className={input}
+          />
+        </Field>
+
+        <Field label="Ссылка на фото (необязательно)">
+          <input
+            name="image"
+            value={form.image}
+            onChange={handleChange}
+            className={input}
+            placeholder="https://..."
+          />
+        </Field>
+
+        {message && (
+          <p
+            className={`text-sm ${message.ok ? "text-emerald-500" : "text-red-500"}`}
+          >
+            {message.text}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={saving}
+          className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
+        >
+          {saving ? "Сохраняю..." : "Добавить услугу"}
+        </button>
+      </form>
+    </div>
+  );
 }
 
 export default AdminServiceForm;

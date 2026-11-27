@@ -20,3 +20,18 @@ export async function getServices() {
   if (!res.ok) throw new Error(`Ошибка сервера: ${res.status}`);
   return res.json();
 }
+
+export async function createService(data) {
+  let res;
+  try {
+    res = await fetch(BASE_URL, {
+      method: "POST",
+      headers: jsonHeaders,
+      body: JSON.stringify(data),
+    });
+  } catch {
+    throw new Error("Нет связи с сервером, проверьте запущен ли он.");
+  }
+  if (!res.ok) throw new Error(`Ошибка сервера: ${res.status}`);
+  return res.json();
+}

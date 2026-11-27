@@ -43,7 +43,7 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
                       disabled={busyId === b.id}
                       className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
                     >
-                      {busyId === b.Id ? "..." : statuses[b.status].action}
+                      {busyId === b.id ? "..." : statuses[b.status].action}
                     </button>
                   ) : (
                     <span className="text-xs text-muted">-</span>

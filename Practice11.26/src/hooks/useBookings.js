@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getBookings } from "../api/bookingsApi.js";
+import { getBookings, updateBookingStatus } from "../api/bookingsApi.js";
 
 export function useBookings() {
   const [bookings, setBookings] = useState([]);
