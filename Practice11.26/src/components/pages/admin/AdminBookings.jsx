@@ -38,7 +38,7 @@ function AdminBookings() {
   };
 
   async function handleAction(booking) {
-    setBusyId(booking, id);
+    setBusyId(booking.id);
     setActionError("");
     try {
       await changeStatus(booking.id, statuses[booking.status].next);
