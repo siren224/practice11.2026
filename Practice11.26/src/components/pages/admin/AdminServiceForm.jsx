@@ -29,7 +29,7 @@ function Field({ label, error, children }) {
   );
 }
 
-function validate(f) {
+function validate(f, takenNames) {
   const e = {};
   const name = f.name.trim();
   if (!name) e.name = "Введите название";
@@ -50,7 +50,7 @@ function validate(f) {
 
   const img = f.image.trim();
   if (img && !/^(https?:\/\/|\/)/.test(img))
-    e.image = "Ссылка должна начинатться с http:// или https://";
+    e.image = "Ссылка должна начинаться с http:// или https://";
 
   return e;
 }
@@ -69,6 +69,7 @@ function AdminServiceForm() {
   const takenNames = services.map((s) => s.name.toLowerCase());
 
   async function handleSubmit(e) {
+    e.preventDefault();
     const found = validate(form, takenNames);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -110,7 +111,7 @@ function AdminServiceForm() {
   const handleBlur = (e) => {
     const { name } = e.target;
     if (!name) return;
-    setErrors({ ...errors, [name]: validate(next, takenNames)[name] });
+    setErrors({ ...errors, [name]: validate(form, takenNames)[name] });
   };
 
   return (

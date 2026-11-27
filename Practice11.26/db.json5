@@ -129,6 +129,16 @@
       available: true,
       id: "QZzKp5PxpBo",
     },
+    {
+      name: "3ertert",
+      category: "Электроника",
+      price: 121,
+      duration: 15,
+      description: "",
+      image: "",
+      available: true,
+      id: "5Z3Hu1bG89M",
+    },
   ],
   bookings: [
     {
