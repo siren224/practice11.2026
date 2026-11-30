@@ -16,12 +16,12 @@ function ServiceCategory({ id, image, name }) {
           src={image}
           alt={name}
           className="w-full 
-                            h-full
-                            object-cover
-                            transition-transform 
-                            duration-500 
-                            group-hover:scale-107
-                            cursor-pointer"
+                      h-full
+                      object-cover
+                      transition-transform 
+                      duration-500 
+                      group-hover:scale-107
+                      cursor-pointer"
         />
       </div>
       <div

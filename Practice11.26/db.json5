@@ -7,8 +7,8 @@
     { id: "5", name: "Ходовая" },
     { id: "6", name: "Детейлинг" },
     { id: "7", name: "Трансмиссия" },
-    { id: "8", name: "тест" },
     { name: "интерьер", id: "B8Kn-0CZvkY" },
+    { name: "тест", id: "yAhP2y8VzIQ" },
   ],
   services: [
     {
@@ -153,21 +153,21 @@
       client: "Анна Петрова",
       serviceId: "3",
       date: "2026-11-22",
-      status: "confirmed",
+      status: "done",
     },
     {
       id: "3",
       client: "Ольга Кузнецова",
       serviceId: "5",
       date: "2026-11-23",
-      status: "new",
+      status: "confirmed",
     },
     {
       id: "4",
       client: "Дмитрий Орлов",
       serviceId: "2",
       date: "2026-11-24",
-      status: "new",
+      status: "confirmed",
     },
     {
       id: "5",

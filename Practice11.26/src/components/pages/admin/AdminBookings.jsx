@@ -37,11 +37,16 @@ function AdminBookings() {
     reloadServices();
   };
 
-  async function handleAction(booking) {
+  async function handleAction(booking, direction) {
+    const target = statuses[booking.status]?.[direction];
+    if (!target) {
+      setActionError("Невозможно изменить статус записи.");
+      return;
+    }
     setBusyId(booking.id);
     setActionError("");
     try {
-      await changeStatus(booking.id, statuses[booking.status].next);
+      await changeStatus(booking.id, target);
     } catch (err) {
       setActionError(err.message);
     } finally {

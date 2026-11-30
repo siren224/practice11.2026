@@ -1,5 +1,6 @@
 import StatusBadge from "./StatusBadge";
 import { statuses } from "./bookingStatuses";
+import { Undo2 } from "lucide-react";
 
 const cell = "px-3 py-3";
 function BookingsTable({ bookings, services, onAction, busyId }) {
@@ -20,10 +21,22 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
         <tbody className="divide-y divide-line">
           {bookings.map((b) => {
             const service = services.find((s) => s.id === b.serviceId);
+            const st = statuses[b.status];
+            const name = service?.name ?? "Услуга удалена";
+            const date = new Date(b.date).toLocaleDateString("ru-RU");
+            const price = service ? `${service.price} $` : "—";
             return (
               <tr key={b.id} className="hover:bg-surface-2/50 transition">
                 <td className={`${cell} text-muted`}>№{b.id}</td>
-                <td className={`${cell} font-medium`}>{b.client}</td>
+                <td className={`${cell} font-medium`}>
+                  {b.client}
+                  <div className="mt-1 space-y-1 font-normal md:hidden">
+                    <p className="text-xs text-muted">
+                      {name} · {date} · {price}
+                    </p>
+                    <StatusBadge status={b.status} />
+                  </div>
+                </td>
                 <td className={cell}>{service?.name ?? "Услуга удалена"}</td>
                 <td className={`${cell} whitespace-nowrap text-muted`}>
                   {new Date(b.date).toLocaleDateString("ru-RU")}
@@ -37,17 +50,28 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
                   <StatusBadge status={b.status} />
                 </td>
                 <td className={`${cell} text-right`}>
-                  {statuses[b.status]?.next ? (
-                    <button
-                      onClick={() => onAction(b)}
-                      disabled={busyId === b.id}
-                      className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
-                    >
-                      {busyId === b.id ? "..." : statuses[b.status].action}
-                    </button>
-                  ) : (
-                    <span className="text-xs text-muted">-</span>
-                  )}
+                  <div className="flex items-center justify-end gap-2">
+                    {st?.next && (
+                      <button
+                        onClick={() => onAction(b, "next")}
+                        disabled={busyId === b.id}
+                        className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
+                      >
+                        {busyId === b.id ? "..." : st.action}
+                      </button>
+                    )}
+                    {st?.prev && (
+                      <button
+                        onClick={() => onAction(b, "prev")}
+                        disabled={busyId === b.id}
+                        title={`Вернуть в «${statuses[st.prev].label}»`}
+                        aria-label="Вернуть статус назад"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted hover:bg-surface-2 hover:text-ink transition cursor-pointer disabled:opacity-50"
+                      >
+                        <Undo2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             );
