@@ -8,6 +8,7 @@ import AvailabilityCard from "../../Admin/AvailabilityCard.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";
+import PageHeader from "../../ui/PageHeader.jsx";
 
 function AdminDashboard() {
   const { services, loading: sLoading, error: sError } = useServices();
@@ -40,20 +41,14 @@ function AdminDashboard() {
 
   return (
     <div>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="mb-1 text-xs uppercase tracking-widest text-muted">
-            Обзор
-          </p>
-          <h1 className="text-3xl font-semibold">Панель управления</h1>
-        </div>
+      <PageHeader eyebrow="Обзор" title="Панель управления">
         <Link
           to="/admin/services/new"
           className="rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition"
         >
           Добавить услугу
         </Link>
-      </div>
+      </PageHeader>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard

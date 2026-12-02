@@ -1,5 +1,5 @@
 function AdminServices() {
-  return <h1>Админ Панеgdgль</h1>;
+  return <h1>Услуги</h1>;
 }
 
 export default AdminServices;

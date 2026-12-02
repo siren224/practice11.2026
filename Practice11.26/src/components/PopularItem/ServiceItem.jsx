@@ -1,5 +1,6 @@
 import { ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
+import { formatPrice } from "../../utils/format.js";
 
 function ServiceItem({
   image,
@@ -47,7 +48,7 @@ function ServiceItem({
                         justify-between"
         >
           <span className={`font-bold ${!available ? "text-muted" : ""}`}>
-            {price.toLocaleString("ru-RU")} $
+            {formatPrice(price)}
           </span>
 
           <span className="flex items-center gap-1.5 text-xs text-muted">

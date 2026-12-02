@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useCategories } from "../../../hooks/useCategories";
+import { useCategories } from "../../../hooks/useCategories.js";
 import { api } from "../../../api/index.js";
-import { useServices } from "../../../hooks/useServices";
+import { useServices } from "../../../hooks/useServices.js";
 import ImagePicker from "../../Admin/ImagePicker.jsx";
 import ErrorMessage from "../../common/ErrorMessage.jsx";
+import Card from "../../ui/Card.jsx";
 
 const emptyForm = {
   name: "",
@@ -144,12 +145,13 @@ function ServiceForm({ service, services, reload }) {
         {isEdit ? "Редактирование услуги" : "Новая услуга"}
       </h1>
 
-      <form
-        onSubmit={handleSubmit}
-        onBlur={handleBlur}
-        noValidate
-        className="mt-6 grid max-w-4xl gap-6 rounded-2xl border border-line bg-surface p-5 lg:grid-cols-[1fr_300px]"
-      >
+      <Card className="mt-6 max-w-4xl">
+        <form
+          onSubmit={handleSubmit}
+          onBlur={handleBlur}
+          noValidate
+          className="grid gap-6 lg:grid-cols-[1fr_300px]"
+        >
         <div className="space-y-4">
           <Field label="Наименование" error={errors.name}>
             <input
@@ -269,7 +271,8 @@ function ServiceForm({ service, services, reload }) {
             </p>
           )}
         </div>
-      </form>
+        </form>
+      </Card>
     </div>
   );
 }

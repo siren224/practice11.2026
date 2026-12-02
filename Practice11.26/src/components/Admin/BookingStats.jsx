@@ -1,21 +1,21 @@
 import { statuses } from "./bookingStatuses.js";
+import Card from "../ui/Card.jsx";
+import { formatPrice } from "../../utils/format.js";
 
 function BookingStats({ bookings, revenue, expected }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-semibold">Статистика записей</h2>
-
+    <Card title="Статистика записей">
       <div className="mt-4 grid grid-cols-2 gap-4">
         <div>
           <p className="text-xs text-muted">Выручка</p>
           <p className="mt-1 text-2xl font-semibold">
-            {revenue.toLocaleString("ru-RU")} $
+            {formatPrice(revenue)}
           </p>
         </div>
         <div>
           <p className="text-xs text-muted">Ожидается</p>
           <p className="mt-1 text-2xl font-semibold">
-            {expected.toLocaleString("ru-RU")} $
+            {formatPrice(expected)}
           </p>
         </div>
       </div>
@@ -32,7 +32,7 @@ function BookingStats({ bookings, revenue, expected }) {
           </li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 }
 

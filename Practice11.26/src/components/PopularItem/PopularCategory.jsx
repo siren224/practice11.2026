@@ -1,4 +1,4 @@
-import ServiceCategory from "./ServiceCategory";
+import ServiceCategory from "./ServiceCategory.jsx";
 import { Link } from "react-router-dom";
 
 const category = [

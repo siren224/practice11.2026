@@ -1,9 +1,10 @@
+import Card from "../ui/Card.jsx";
+
 function BarChart({ title, data }) {
   const max = Math.max(1, ...data.map((d) => d.value));
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-semibold">{title}</h2>
+    <Card title={title}>
       <ul className="mt-4 space-y-3">
         {data.map((d) => (
           <li
@@ -21,7 +22,7 @@ function BarChart({ title, data }) {
           </li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 }
 

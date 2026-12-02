@@ -1,4 +1,6 @@
-import { statuses } from "./bookingStatuses";
+import { statuses } from "./bookingStatuses.js";
+import Card from "../ui/Card.jsx";
+import { formatDate, formatPrice } from "../../utils/format.js";
 
 function RecentBookings({ bookings, services }) {
   const recent = [...bookings]
@@ -6,8 +8,7 @@ function RecentBookings({ bookings, services }) {
     .slice(0, 5);
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-semibold">Последние записи</h2>
+    <Card title="Последние записи">
       {recent.length === 0 ? (
         <p className="mt-4 text-sm text-muted">Записей пока нет</p>
       ) : (
@@ -15,7 +16,7 @@ function RecentBookings({ bookings, services }) {
           {recent.map((b) => {
             const service = services.find((s) => s.id === b.serviceId);
             const st = statuses[b.status];
-            const date = new Date(b.date).toLocaleDateString("ru-RU", {
+            const date = formatDate(b.date, {
               day: "numeric",
               month: "short",
             });
@@ -32,7 +33,7 @@ function RecentBookings({ bookings, services }) {
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="font-medium">
-                    {service ? `${service.price} $` : "—"}
+                    {service ? formatPrice(service.price) : "—"}
                   </p>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${st.cls}`}
@@ -45,7 +46,7 @@ function RecentBookings({ bookings, services }) {
           })}
         </ul>
       )}
-    </div>
+    </Card>
   );
 }
 

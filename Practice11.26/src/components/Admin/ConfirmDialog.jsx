@@ -1,3 +1,5 @@
+import Card from "../ui/Card.jsx";
+
 function ConfirmDialog({
   title,
   text,
@@ -10,7 +12,7 @@ function ConfirmDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div onClick={onCancel} className="absolute inset-0 bg-black/50" />
 
-      <div className="relative w-full max-w-sm rounded-2xl border border-line bg-surface p-6">
+      <Card className="relative w-full max-w-sm p-6">
         <h2 className="text-lg font-semibold">{title}</h2>
         <p className="mt-2 text-sm text-muted">{text}</p>
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
@@ -29,7 +31,7 @@ function ConfirmDialog({
             {confirmText}
           </button>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

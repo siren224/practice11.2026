@@ -7,6 +7,7 @@ import ConfirmDialog from "../../Admin/ConfirmDialog.jsx";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useServices } from "../../../hooks/useServices.js";
 import { api } from "../../../api/index.js";
+import PageHeader from "../../ui/PageHeader.jsx";
 
 function AdminCategories() {
   const {
@@ -61,13 +62,7 @@ function AdminCategories() {
 
   return (
     <div>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="mb-1 text-xs uppercase tracking-widest text-muted">
-            Каталог
-          </p>
-          <h1 className="text-3xl font-semibold">Категории</h1>
-        </div>
+      <PageHeader eyebrow="Каталог" title="Категории">
         <button
           onClick={() => setForm({})}
           className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition cursor-pointer"
@@ -75,7 +70,7 @@ function AdminCategories() {
           <Plus className="h-4 w-4" />
           Добавить категорию
         </button>
-      </div>
+      </PageHeader>
 
       {form && (
         <CategoryForm

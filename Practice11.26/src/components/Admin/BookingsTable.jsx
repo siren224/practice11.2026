@@ -1,11 +1,13 @@
-import StatusBadge from "./StatusBadge";
-import { statuses } from "./bookingStatuses";
+import StatusBadge from "./StatusBadge.jsx";
+import { statuses } from "./bookingStatuses.js";
 import { Undo2 } from "lucide-react";
+import Card from "../ui/Card.jsx";
+import { formatDate, formatPrice } from "../../utils/format.js";
 
 const cell = "px-3 py-3";
 function BookingsTable({ bookings, services, onAction, busyId }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+    <Card className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line text-xs uppercase tracking-widest text-muted">
           <tr>
@@ -29,8 +31,8 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
             const service = services.find((s) => s.id === b.serviceId);
             const st = statuses[b.status];
             const name = service?.name ?? "Услуга удалена";
-            const date = new Date(b.date).toLocaleDateString("ru-RU");
-            const price = service ? `${service.price} $` : "—";
+            const date = formatDate(b.date);
+            const price = service ? formatPrice(service.price) : "—";
             return (
               <tr key={b.id} className="hover:bg-surface-2/50 transition">
                 <td className={`${cell} hidden lg:table-cell text-muted`}>
@@ -88,7 +90,7 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
           })}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 

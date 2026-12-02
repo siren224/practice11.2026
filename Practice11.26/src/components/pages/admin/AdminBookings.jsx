@@ -6,6 +6,7 @@ import { useServices } from "../../../hooks/useServices.js";
 import { useBookingFilters } from "../../../hooks/useBookingFilters.js";
 import { useState } from "react";
 import { statuses } from "../../Admin/bookingStatuses.js";
+import PageHeader from "../../ui/PageHeader.jsx";
 
 function AdminBookings() {
   const {
@@ -56,10 +57,7 @@ function AdminBookings() {
 
   return (
     <div>
-      <p className="mb-1 text-xs uppercase tracking-widest text-muted">
-        Заказы
-      </p>
-      <h1 className="text-3xl font-semibold">Записи</h1>
+      <PageHeader eyebrow="Заказы" title="Записи" />
       <div className="mt-6">
         {loading && <p className="text-muted">Загрузка...</p>}
         {error && (

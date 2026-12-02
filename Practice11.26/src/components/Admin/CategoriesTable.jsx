@@ -1,10 +1,11 @@
-import RowActions from "./RowActions";
+import RowActions from "./RowActions.jsx";
+import Card from "../ui/Card.jsx";
 
 function CategoriesTable({ categories, services, onEdit, onDelete }) {
   const countOf = (name) => services.filter((s) => s.category === name).length;
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+    <Card className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line text-xs uppercase tracking-widest text-muted">
           <tr>
@@ -33,7 +34,7 @@ function CategoriesTable({ categories, services, onEdit, onDelete }) {
           })}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 

@@ -1,10 +1,11 @@
+import Card from "../ui/Card.jsx";
+
 function AvailabilityCard({ available, busy }) {
   const total = available + busy;
   const percent = total ? Math.round((available / total) * 100) : 0;
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-semibold">Доступность записи</h2>
+    <Card title="Доступность записи">
       <div className="mt-4 flex items-center gap-5">
         <div
           role="img"
@@ -29,7 +30,7 @@ function AvailabilityCard({ available, busy }) {
           </li>
         </ul>
       </div>
-    </div>
+    </Card>
   );
 }
 
