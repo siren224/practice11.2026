@@ -3,6 +3,7 @@ import { statuses } from "./bookingStatuses.js";
 import { Undo2 } from "lucide-react";
 import Card from "../ui/Card.jsx";
 import { formatDate, formatPrice } from "../../utils/format.js";
+import Button from "../ui/Button.jsx";
 
 const cell = "px-3 py-3";
 function BookingsTable({ bookings, services, onAction, busyId }) {
@@ -64,13 +65,13 @@ function BookingsTable({ bookings, services, onAction, busyId }) {
                 <td className={`${cell} text-right`}>
                   <div className="flex items-center justify-end gap-2">
                     {st?.next && (
-                      <button
+                      <Button
+                        size="sm"
                         onClick={() => onAction(b, "next")}
                         disabled={busyId === b.id}
-                        className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
                       >
                         {busyId === b.id ? "..." : st.action}
-                      </button>
+                      </Button>
                     )}
                     {st?.prev && (
                       <button

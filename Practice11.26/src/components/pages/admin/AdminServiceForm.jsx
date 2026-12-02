@@ -4,8 +4,9 @@ import { useCategories } from "../../../hooks/useCategories.js";
 import { api } from "../../../api/index.js";
 import { useServices } from "../../../hooks/useServices.js";
 import ImagePicker from "../../Admin/ImagePicker.jsx";
-import ErrorMessage from "../../common/ErrorMessage.jsx";
 import Card from "../../ui/Card.jsx";
+import Button from "../../ui/Button.jsx";
+import DataState from "../../ui/DataState.jsx";
 
 const emptyForm = {
   name: "",
@@ -209,10 +210,9 @@ function ServiceForm({ service, services, reload }) {
               name="description"
               rows="3"
               maxLength="300"
-              resize-y
               value={form.description}
               onChange={handleChange}
-              className={fieldClass("description")}
+              className={`${fieldClass("description")} resize-y`}
               placeholder="Коротко о том, что входит в услугу"
             />
 
@@ -252,17 +252,17 @@ function ServiceForm({ service, services, reload }) {
         )}
 
         <div className="flex items-center gap-4 border-t border-line pt-4 lg:col-span-2">
-          <button
+          <Button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
+            className="!px-5"
           >
             {saving
               ? "Сохраняю..."
               : isEdit
                 ? "Сохранить изменения"
                 : "Добавить услугу"}
-          </button>
+          </Button>
           {message && (
             <p
               className={`text-sm ${message.ok ? "text-emerald-500" : "text-red-500"}`}
@@ -282,27 +282,28 @@ function AdminServiceForm() {
   const { services, loading, error, reload } = useServices();
   const service = id ? services.find((s) => s.id === id) : null;
 
-  if (loading && services.length === 0)
-    return <p className="text-muted">Загрузка...</p>;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
-  if (id && !service) {
-    return (
-      <p className="py-10 text-center text-muted">
-        Услуга не найдена.{" "}
-        <Link to="/admin/services" className="underline">
-          К услугам
-        </Link>
-      </p>
-    );
-  }
-
   return (
-    <ServiceForm
-      key={id ?? "new"}
-      service={service}
-      services={services}
-      reload={reload}
-    />
+    <DataState
+      loading={loading && services.length === 0}
+      error={error}
+      empty={Boolean(id && !service)}
+      emptyText={
+        <>
+          Услуга не найдена.{" "}
+          <Link to="/admin/services" className="underline">
+            К услугам
+          </Link>
+        </>
+      }
+      onRetry={reload}
+    >
+      <ServiceForm
+        key={id ?? "new"}
+        service={service}
+        services={services}
+        reload={reload}
+      />
+    </DataState>
   );
 }
 

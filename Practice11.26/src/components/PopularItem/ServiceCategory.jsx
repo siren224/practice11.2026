@@ -1,3 +1,5 @@
+import { ImageOff } from "lucide-react";
+
 function ServiceCategory({ id, image, name }) {
   return (
     <div
@@ -12,17 +14,17 @@ function ServiceCategory({ id, image, name }) {
         transition"
     >
       <div className="aspect-[4/3] overflow-hidden">
-        <img
-          src={image}
-          alt={name}
-          className="w-full 
-            h-full
-            object-cover
-            transition-transform 
-            duration-500 
-            group-hover:scale-107
-            cursor-pointer"
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-107 cursor-pointer"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-surface-2 text-muted">
+            <ImageOff className="h-8 w-8" />
+          </div>
+        )}
       </div>
       <div
         className="flex 

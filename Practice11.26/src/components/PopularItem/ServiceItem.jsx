@@ -1,4 +1,4 @@
-import { ShoppingBag } from "lucide-react";
+import { ImageOff, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../utils/format.js";
 
@@ -16,17 +16,17 @@ function ServiceItem({
       className={`group rounded-2xl bg-surface shadow-sm overflow-hidden ${className}`}
     >
       <div className="relative aspect-square overflow-hidden">
-        <img
-          src={image}
-          alt={name}
-          className={`h-full 
-                        w-full 
-                        object-cover 
-                        transition-transform 
-                        duration-500 
-                        group-hover:scale-107 
-                        ${!available ? "grayscale opacity-60" : ""}`}
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-107 ${!available ? "grayscale opacity-60" : ""}`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-surface-2 text-muted">
+            <ImageOff className="h-8 w-8" />
+          </div>
+        )}
         {!available && (
           <span className="absolute left-3 top-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-medium text-ink">
             Нет свободных слотов

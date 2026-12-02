@@ -1,6 +1,5 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import ErrorMessage from "../../common/ErrorMessage.jsx";
 import CategoriesTable from "../../Admin/CategoriesTable.jsx";
 import CategoryForm from "../../Admin/CategoryForm.jsx";
 import ConfirmDialog from "../../Admin/ConfirmDialog.jsx";
@@ -8,6 +7,8 @@ import { useCategories } from "../../../hooks/useCategories.js";
 import { useServices } from "../../../hooks/useServices.js";
 import { api } from "../../../api/index.js";
 import PageHeader from "../../ui/PageHeader.jsx";
+import Button from "../../ui/Button.jsx";
+import DataState from "../../ui/DataState.jsx";
 
 function AdminCategories() {
   const {
@@ -63,13 +64,13 @@ function AdminCategories() {
   return (
     <div>
       <PageHeader eyebrow="Каталог" title="Категории">
-        <button
+        <Button
           onClick={() => setForm({})}
-          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition cursor-pointer"
+          className="flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           Добавить категорию
-        </button>
+        </Button>
       </PageHeader>
 
       {form && (
@@ -84,28 +85,21 @@ function AdminCategories() {
         />
       )}
       <div className="mt-6">
-        {loading && <p className="text-muted">Загрузка...</p>}
-
-        {error && (
-          <ErrorMessage
-            title="Не удалось загрузить категории"
-            message={error}
-            onRetry={reload}
-          />
-        )}
-
-        {!loading && !error && categories.length === 0 && (
-          <p className="py-10 text-center text-muted">Категорий пока нет</p>
-        )}
-
-        {!loading && !error && categories.length > 0 && (
+        <DataState
+          loading={loading}
+          error={error}
+          empty={categories.length === 0}
+          emptyText="Категорий пока нет"
+          errorTitle="Не удалось загрузить категории"
+          onRetry={reload}
+        >
           <CategoriesTable
             categories={categories}
             services={services}
             onEdit={handleEdit}
             onDelete={handleDelete}
           />
-        )}
+        </DataState>
       </div>
       {toDelete && (
         <ConfirmDialog

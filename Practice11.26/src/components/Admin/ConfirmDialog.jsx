@@ -1,4 +1,5 @@
 import Card from "../ui/Card.jsx";
+import Button from "../ui/Button.jsx";
 
 function ConfirmDialog({
   title,
@@ -18,18 +19,20 @@ function ConfirmDialog({
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
         <div className="mt-5 flex justify-end gap-2">
-          <button
+          <Button
+            variant="outline"
             onClick={onCancel}
-            className="rounded-lg border border-line px-4 py-2 text-sm hover:bg-surface-2 transition cursor-pointer"
+            className="!py-2"
           >
             Отмена
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="danger"
             onClick={onConfirm}
-            className="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 transition cursor-pointer"
+            className="!py-2"
           >
             {confirmText}
-          </button>
+          </Button>
         </div>
       </Card>
     </div>

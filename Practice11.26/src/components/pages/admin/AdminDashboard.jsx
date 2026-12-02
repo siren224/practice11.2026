@@ -9,6 +9,7 @@ import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";
 import PageHeader from "../../ui/PageHeader.jsx";
+import { buttonClass } from "../../ui/Button.jsx";
 
 function AdminDashboard() {
   const { services, loading: sLoading, error: sError } = useServices();
@@ -44,7 +45,7 @@ function AdminDashboard() {
       <PageHeader eyebrow="Обзор" title="Панель управления">
         <Link
           to="/admin/services/new"
-          className="rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/85 transition"
+          className={buttonClass()}
         >
           Добавить услугу
         </Link>
@@ -68,7 +69,11 @@ function AdminDashboard() {
           hint={`из ${show(total)}`}
           icon={CalendarCheck}
         />
-        <StatCard label="Мастеров" value={show(busyCount)} icon={Users} />
+        <StatCard
+          label="Нет свободных мест"
+          value={show(busyCount)}
+          icon={Users}
+        />
       </div>
       {!loading && !error && (
         <>

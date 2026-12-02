@@ -1,7 +1,7 @@
 import ServicesLoader from "../common/ServicesLoader.jsx";
-import ErrorMessage from "../common/ErrorMessage.jsx";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ServiceGrid from "../Catalog/ServiceGrid.jsx";
+import DataState from "../ui/DataState.jsx";
 import { useState } from "react";
 import { Search, X, SlidersHorizontal } from "lucide-react";
 import { useServices } from "../../hooks/useServices.js";
@@ -72,29 +72,33 @@ function CatalogPage() {
             </div>
           </div>
 
-          {!loading && !error && (
-            <p className="mb-4 text-sm text-muted">
-              Найдено: <b>{visible.length}</b>
-            </p>
-          )}
-
-          {loading && <ServicesLoader />}
-          {error && <ErrorMessage message={error} onRetry={reload} />}
-          {!loading && !error && visible.length === 0 && (
-            <p className="py-16 text-center text-muted">
-              Ничего не найдено
-              {filters.search && <> по запросу «{filters.search}»</>}.{" "}
-              <button
-                onClick={reset}
-                className="cursor-pointer underline hover:text-ink"
-              >
-                Сбросить фильтры
-              </button>
-            </p>
-          )}
-          {!loading && !error && visible.length > 0 && (
-            <ServiceGrid services={visible} />
-          )}
+          <DataState
+            loading={loading}
+            error={error}
+            empty={visible.length === 0}
+            emptyText={
+              <>
+                Ничего не найдено
+                {filters.search && <> по запросу «{filters.search}»</>}.{" "}
+                <button
+                  onClick={reset}
+                  className="cursor-pointer underline hover:text-ink"
+                >
+                  Сбросить фильтры
+                </button>
+              </>
+            }
+            emptyClassName="py-16 text-center text-muted"
+            onRetry={reload}
+            loader={<ServicesLoader />}
+          >
+            <>
+              <p className="mb-4 text-sm text-muted">
+                Найдено: <b>{visible.length}</b>
+              </p>
+              <ServiceGrid services={visible} />
+            </>
+          </DataState>
         </div>
       </div>
     </section>

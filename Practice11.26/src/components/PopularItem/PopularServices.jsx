@@ -1,16 +1,12 @@
 import ServiceItem from "./ServiceItem.jsx";
 import { useRef } from "react";
 import { useServices } from "../../hooks/useServices.js";
+import DataState from "../ui/DataState.jsx";
 
 function PopulaServices() {
   const listRef = useRef(null);
 
   const { services, loading, error } = useServices();
-
-  if (loading)
-    return <p className="py-20 text-center text-muted">Загрузка...</p>;
-  if (error)
-    return <p className="py-20 text-center text-red-600">Ошибка: {error}</p>;
 
   const scroll = (direction) => {
     const el = listRef.current;
@@ -26,7 +22,12 @@ function PopulaServices() {
     }
   };
   return (
-    <section>
+    <DataState
+      loading={loading}
+      error={error}
+      loader={<p className="py-20 text-center text-muted">Загрузка...</p>}
+    >
+      <section>
       <h2
         className="text-3xl 
                 font-heading
@@ -110,7 +111,8 @@ function PopulaServices() {
           →
         </button>
       </div>
-    </section>
+      </section>
+    </DataState>
   );
 }
 

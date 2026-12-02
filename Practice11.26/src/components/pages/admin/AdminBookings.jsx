@@ -1,4 +1,3 @@
-import ErrorMessage from "../../common/ErrorMessage.jsx";
 import BookingsTable from "../../Admin/BookingsTable.jsx";
 import BookingFilters from "../../Admin/BookingFilters.jsx";
 import { useBookings } from "../../../hooks/useBookings.js";
@@ -7,6 +6,7 @@ import { useBookingFilters } from "../../../hooks/useBookingFilters.js";
 import { useState } from "react";
 import { statuses } from "../../Admin/bookingStatuses.js";
 import PageHeader from "../../ui/PageHeader.jsx";
+import DataState from "../../ui/DataState.jsx";
 
 function AdminBookings() {
   const {
@@ -59,18 +59,14 @@ function AdminBookings() {
     <div>
       <PageHeader eyebrow="Заказы" title="Записи" />
       <div className="mt-6">
-        {loading && <p className="text-muted">Загрузка...</p>}
-        {error && (
-          <ErrorMessage
-            title="Не удалось загрузить записи"
-            message={error}
-            onRetry={retry}
-          />
-        )}
-        {!loading && !error && bookings.length === 0 && (
-          <p className="py-10 text-center text-muted">Записей пока нет</p>
-        )}
-        {!loading && !error && bookings.length > 0 && (
+        <DataState
+          loading={loading}
+          error={error}
+          empty={bookings.length === 0}
+          emptyText="Записей пока нет"
+          errorTitle="Не удалось загрузить записи"
+          onRetry={retry}
+        >
           <>
             <BookingFilters filters={filters} onChange={update} />
             <p className="my-3 text-sm text-muted">
@@ -98,7 +94,7 @@ function AdminBookings() {
               </p>
             )}
           </>
-        )}
+        </DataState>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Card from "../ui/Card.jsx";
+import Button from "../ui/Button.jsx";
 
 function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
   const [name, setName] = useState(initialName);
@@ -42,20 +43,21 @@ function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
         <div className="mt-4 flex gap-2">
-          <button
+          <Button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/85 transition cursor-pointer disabled:opacity-50"
+            className="!py-2"
           >
             {saving ? "Сохраняю..." : "Сохранить"}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
             onClick={onCancel}
-            className="rounded-lg border border-line px-4 py-2 text-sm hover:bg-surface-2 transition cursor-pointer"
+            className="!py-2"
           >
             Отмена
-          </button>
+          </Button>
         </div>
       </form>
     </Card>
