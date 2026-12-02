@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getBookings, updateBookingStatus } from "../api/bookingsApi.js";
+import { api } from "../api/index.js";
 
 export function useBookings() {
   const [bookings, setBookings] = useState([]);
@@ -10,7 +10,7 @@ export function useBookings() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    getBookings()
+    api.bookings.getAll()
       .then(setBookings)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -19,7 +19,7 @@ export function useBookings() {
   const reload = () => setAttempt((n) => n + 1);
 
   const changeStatus = async (id, status) => {
-    const updated = await updateBookingStatus(id, status);
+    const updated = await api.bookings.update(id, { status });
     setBookings((prev) => prev.map((b) => (b.id === id ? updated : b)));
   };
 

@@ -6,7 +6,7 @@ import CategoryForm from "../../Admin/CategoryForm.jsx";
 import ConfirmDialog from "../../Admin/ConfirmDialog.jsx";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useServices } from "../../../hooks/useServices.js";
-import { updateServices } from "../../../api/servicesApi.js";
+import { api } from "../../../api/index.js";
 
 function AdminCategories() {
   const {
@@ -47,7 +47,9 @@ function AdminCategories() {
       if (name !== form.name) {
         const affected = services.filter((s) => s.category === form.name);
         await Promise.all(
-          affected.map((s) => updateServices(s.id, { category: name })),
+          affected.map((s) =>
+            api.services.update(s.id, { category: name }),
+          ),
         );
         reloadServices();
       }

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { updateBookingStatus } from "../api/bookingsApi";
 
 const defaultFilters = { search: "", status: "all", order: "new" };
 

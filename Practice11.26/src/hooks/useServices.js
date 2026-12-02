@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getServices } from "../api/servicesApi.js";
+import { api } from "../api/index.js";
 
 export function useServices() {
   const [services, setServices] = useState([]);
@@ -10,7 +10,7 @@ export function useServices() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    getServices()
+    api.services.getAll()
       .then(setServices)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));

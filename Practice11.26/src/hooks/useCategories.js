@@ -1,10 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  getCategories,
-  createCategory,
-  updateCategory,
-  deleteCategory,
-} from "../api/categoriesApi.js";
+import { api } from "../api/index.js";
 
 export function useCategories() {
   const [categories, setCategories] = useState([]);
@@ -15,7 +10,7 @@ export function useCategories() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    getCategories()
+    api.categories.getAll()
       .then(setCategories)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -24,17 +19,17 @@ export function useCategories() {
   const reload = () => setAttempt((n) => n + 1);
 
   const addCategory = async (name) => {
-    const created = await createCategory(name);
+    const created = await api.categories.create({ name });
     setCategories((prev) => [...prev, created]);
   };
 
   const renameCategory = async (id, name) => {
-    const updated = await updateCategory(id, name);
+    const updated = await api.categories.update(id, { name });
     setCategories((prev) => prev.map((c) => (c.id === id ? updated : c)));
   };
 
   const removeCategory = async (id) => {
-    await deleteCategory(id);
+    await api.categories.remove(id);
     setCategories((prev) => prev.filter((c) => c.id !== id));
   };
 

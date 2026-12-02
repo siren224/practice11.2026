@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCategories } from "../../../hooks/useCategories";
-import { createService } from "../../../api/servicesApi";
+import { api } from "../../../api/index.js";
 import { useServices } from "../../../hooks/useServices";
 import ImagePicker from "../../Admin/ImagePicker.jsx";
 import ErrorMessage from "../../common/ErrorMessage.jsx";
-import { updateServices } from "../../../api/servicesApi.js";
 
 const emptyForm = {
   name: "",
@@ -107,10 +106,10 @@ function ServiceForm({ service, services, reload }) {
     setMessage(null);
     try {
       if (isEdit) {
-        await updateServices(service.id, data);
+        await api.services.update(service.id, data);
         setMessage({ ok: true, text: "Изменения сохранены" });
       } else {
-        await createService(data);
+        await api.services.create(data);
         setForm(emptyForm);
         setMessage({ ok: true, text: "Услуга добавлена" });
       }
