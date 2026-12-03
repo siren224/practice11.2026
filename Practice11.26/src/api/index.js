@@ -9,7 +9,7 @@ async function request(path, { method = "GET", body } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new Error("Нет связи с сервером, проверте запущен ли он");
+    throw new Error("Нет связи с сервером, проверьте запущен ли он");
   }
   if (!res.ok) throw new Error(`Ошибка сервера: ${res.status}`);
   return method === "DELETE" ? null : res.json();

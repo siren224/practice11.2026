@@ -1,22 +1,12 @@
-import { useState, useEffect } from "react";
 import { api } from "../api/index.js";
+import useResource from "./useResource.js";
 
 export function useCategories() {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    setLoading(true);
-    setError(null);
-    api.categories.getAll()
-      .then(setCategories)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [attempt]);
-
-  const reload = () => setAttempt((n) => n + 1);
+  const {
+    data: categories,
+    setData: setCategories,
+    ...resource
+  } = useResource(api.categories.getAll);
 
   const addCategory = async (name) => {
     const created = await api.categories.create({ name });
@@ -35,9 +25,7 @@ export function useCategories() {
 
   return {
     categories,
-    loading,
-    error,
-    reload,
+    ...resource,
     addCategory,
     renameCategory,
     removeCategory,
