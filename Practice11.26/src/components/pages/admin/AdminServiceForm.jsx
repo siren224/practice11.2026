@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useServices } from "../../../hooks/useServices.js";
-import ServiceForm from "../../admin/ServiceForm.jsx";
+import ServiceForm from "../../admin/services/ServiceForm.jsx";
 import DataState from "../../ui/DataState.jsx";
 
 function AdminServiceForm() {

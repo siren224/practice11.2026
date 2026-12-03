@@ -1,7 +1,7 @@
 import { ImageOff } from "lucide-react";
-import RowActions from "./RowActions.jsx";
-import Card from "../ui/Card.jsx";
-import { formatPrice } from "../../utils/format.js";
+import RowActions from "../../ui/RowActions.jsx";
+import Card from "../../ui/Card.jsx";
+import { formatPrice } from "../../../utils/format.js";
 
 function ServicesTable({ services, onEdit, onDelete }) {
   return (

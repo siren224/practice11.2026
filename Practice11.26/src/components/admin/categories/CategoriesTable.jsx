@@ -1,5 +1,5 @@
-import RowActions from "./RowActions.jsx";
-import Card from "../ui/Card.jsx";
+import RowActions from "../../ui/RowActions.jsx";
+import Card from "../../ui/Card.jsx";
 
 function CategoriesTable({ categories, services, onEdit, onDelete }) {
   const countOf = (name) => services.filter((s) => s.category === name).length;

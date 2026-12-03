@@ -1,8 +1,8 @@
 import { statuses } from "./bookingStatuses.js";
 import { Undo2 } from "lucide-react";
-import Card from "../ui/Card.jsx";
-import { formatDate, formatPrice } from "../../utils/format.js";
-import Button from "../ui/Button.jsx";
+import Card from "../../ui/Card.jsx";
+import { formatDate, formatPrice } from "../../../utils/format.js";
+import Button from "../../ui/Button.jsx";
 import StatusBadge from "./StatusBadge.jsx";
 
 const cell = "px-3 py-3";

@@ -1,10 +1,10 @@
-import BookingsTable from "../../admin/BookingsTable.jsx";
-import BookingFilters from "../../admin/BookingFilters.jsx";
+import BookingsTable from "../../admin/bookings/BookingsTable.jsx";
+import BookingFilters from "../../admin/bookings/BookingFilters.jsx";
 import { useBookings } from "../../../hooks/useBookings.js";
 import { useServices } from "../../../hooks/useServices.js";
 import { useBookingFilters } from "../../../hooks/useBookingFilters.js";
 import { useState } from "react";
-import { statuses } from "../../admin/bookingStatuses.js";
+import { statuses } from "../../admin/bookings/bookingStatuses.js";
 import PageHeader from "../../ui/PageHeader.jsx";
 import DataState from "../../ui/DataState.jsx";
 

@@ -1,6 +1,6 @@
-import { statuses } from "./bookingStatuses.js";
-import Card from "../ui/Card.jsx";
-import { formatDate, formatPrice } from "../../utils/format.js";
+import { statuses } from "../bookings/bookingStatuses.js";
+import Card from "../../ui/Card.jsx";
+import { formatDate, formatPrice } from "../../../utils/format.js";
 
 function RecentBookings({ bookings, services }) {
   const recent = [...bookings]

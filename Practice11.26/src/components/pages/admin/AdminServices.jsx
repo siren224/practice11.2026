@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus } from "lucide-react";
-import ServicesTable from "../../admin/ServicesTable.jsx";
-import ConfirmDialog from "../../admin/ConfirmDialog.jsx";
+import ServicesTable from "../../admin/services/ServicesTable.jsx";
+import ConfirmDialog from "../../ui/ConfirmDialog.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import PageHeader from "../../ui/PageHeader.jsx";
 import Button from "../../ui/Button.jsx";

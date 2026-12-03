@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Menu } from "lucide-react";
-import Brand from "../Header/Brand.jsx";
-import ThemeToggle from "../Header/ThemeToggle.jsx";
+import Brand from "../../Header/Brand.jsx";
+import ThemeToggle from "../../Header/ThemeToggle.jsx";
 
 function AdminHeader({ onMenu }) {
   return (

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Card from "../ui/Card.jsx";
-import Button from "../ui/Button.jsx";
+import Card from "../../ui/Card.jsx";
+import Button from "../../ui/Button.jsx";
 
 function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
   const [name, setName] = useState(initialName);

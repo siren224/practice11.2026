@@ -1,4 +1,4 @@
-import Card from "../ui/Card.jsx";
+import Card from "../../ui/Card.jsx";
 
 function AvailabilityCard({ available, busy }) {
   const total = available + busy;

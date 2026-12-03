@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCategories } from "../../hooks/useCategories.js";
-import { api } from "../../api/index.js";
-import ImagePicker from "../admin/ImagePicker.jsx";
-import Card from "../ui/Card.jsx";
-import Button from "../ui/Button.jsx";
-import Field from "../ui/Field.jsx";
+import { useCategories } from "../../../hooks/useCategories.js";
+import { api } from "../../../api/index.js";
+import ImagePicker from "./ImagePicker.jsx";
+import Card from "../../ui/Card.jsx";
+import Button from "../../ui/Button.jsx";
+import Field from "../../ui/Field.jsx";
 
 const emptyForm = {
   name: "",

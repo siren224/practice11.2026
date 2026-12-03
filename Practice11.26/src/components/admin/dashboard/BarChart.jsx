@@ -1,4 +1,4 @@
-import Card from "../ui/Card.jsx";
+import Card from "../../ui/Card.jsx";
 
 function BarChart({ title, data }) {
   const max = Math.max(1, ...data.map((d) => d.value));
