@@ -1,4 +1,4 @@
-import ServicesLoader from "../common/ServicesLoader.jsx";
+import ServicesLoader from "../ui/ServicesLoader.jsx";
 import FilterPanel from "../Catalog/FilterPanel.jsx";
 import ServiceGrid from "../Catalog/ServiceGrid.jsx";
 import DataState from "../ui/DataState.jsx";

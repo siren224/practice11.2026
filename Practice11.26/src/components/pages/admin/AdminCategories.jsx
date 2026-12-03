@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import CategoriesTable from "../../Admin/CategoriesTable.jsx";
-import CategoryForm from "../../Admin/CategoryForm.jsx";
-import ConfirmDialog from "../../Admin/ConfirmDialog.jsx";
+import CategoriesTable from "../../admin/CategoriesTable.jsx";
+import CategoryForm from "../../admin/CategoryForm.jsx";
+import ConfirmDialog from "../../admin/ConfirmDialog.jsx";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useServices } from "../../../hooks/useServices.js";
 import { api } from "../../../api/index.js";

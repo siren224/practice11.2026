@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { Wrench, Tags, CalendarCheck, Users } from "lucide-react";
-import StatCard from "../../Admin/StatCard.jsx";
-import BarChart from "../../Admin/BarChart.jsx";
-import RecentBookings from "../../Admin/RecentBookings.jsx";
-import BookingStats from "../../Admin/BookingStats.jsx";
-import AvailabilityCard from "../../Admin/AvailabilityCard.jsx";
+import StatCard from "../../admin/StatCard.jsx";
+import BarChart from "../../admin/BarChart.jsx";
+import RecentBookings from "../../admin/RecentBookings.jsx";
+import BookingStats from "../../admin/BookingStats.jsx";
+import AvailabilityCard from "../../admin/AvailabilityCard.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";

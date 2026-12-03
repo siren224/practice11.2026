@@ -1,4 +1,3 @@
-import StatusBadge from "./StatusBadge.jsx";
 import { statuses } from "./bookingStatuses.js";
 import { Undo2 } from "lucide-react";
 import Card from "../ui/Card.jsx";

@@ -1,4 +1,4 @@
-import ErrorMessage from "../common/ErrorMessage.jsx";
+import ErrorMessage from "./ErrorMessage.jsx";
 
 function DataState({
   loading,
@@ -14,14 +14,9 @@ function DataState({
   if (loading) return loader;
   if (error)
     return (
-      <ErrorMessage
-        title={errorTitle}
-        message={error}
-        onRetry={onRetry}
-      />
+      <ErrorMessage title={errorTitle} message={error} onRetry={onRetry} />
     );
-  if (empty)
-    return <p className={emptyClassName}>{emptyText}</p>;
+  if (empty) return <p className={emptyClassName}>{emptyText}</p>;
   return children;
 }
 
