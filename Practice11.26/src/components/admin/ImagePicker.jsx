@@ -10,12 +10,12 @@ function toDataUrl(file, maxSide = 600) {
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
-      canvas.gatContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
       let quality = 0.8;
       let data;
       do {
-        data = canvas.toDataURL("image/jpg", quality);
+        data = canvas.toDataURL("image/jpeg", quality);
         quality -= 0.15;
       } while (data.length > 90000 && quality > 0.2);
       data.length > 95000
@@ -37,7 +37,7 @@ function ImagePicker({ value, onChange, error, inputClass }) {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
-    if (!file.type.startsWidth("image/"))
+    if (!file.type.startsWith("image/"))
       return setFileError("Выбурите файл-изображение");
     try {
       onChange(await toDataUrl(file));

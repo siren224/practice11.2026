@@ -133,7 +133,7 @@ export default function ServiceForm({ service, services, reload }) {
         {isEdit ? "Редактирование услуги" : "Новая услуга"}
       </h1>
 
-      <Card className="mt-6 max-w-4xl">
+      <Card className="mt-6 max-w-4xl p-5">
         <form
           onSubmit={handleSubmit}
           onBlur={handleBlur}

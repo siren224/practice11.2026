@@ -9,6 +9,7 @@ function CategoriesTable({ categories, services, onEdit, onDelete }) {
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line text-xs uppercase tracking-widest text-muted">
           <tr>
+            <th className="px-5 py-3 font-medium hidden sm:table-cell">ID</th>
             <th className="px-5 py-3 font-medium">Название</th>
             <th className="px-5 py-3 font-medium">Услуг</th>
             <th className="px-5 py-3 text-right font-medium">Действия</th>
@@ -19,6 +20,9 @@ function CategoriesTable({ categories, services, onEdit, onDelete }) {
             const count = countOf(c.name);
             return (
               <tr key={c.id} className="hover:bg-surface-2/50 transition">
+                <td className="px-5 py-3 font-mono text-muted hidden sm:table-cell">
+                  {c.id}
+                </td>
                 <td className="px-5 py-3 font-medium">{c.name}</td>
                 <td className="px-5 py-3 text-muted">{count}</td>
                 <td className="px-5 py-3">

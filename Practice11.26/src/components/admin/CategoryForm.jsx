@@ -25,7 +25,7 @@ function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
   }
 
   return (
-    <Card className="mt-6">
+    <Card className="mt-6 p-5">
       <form onSubmit={handleSubmit}>
         <h2 className="mb-3 font-semibold">
           {initialName ? "Переименовать категорию" : "Новая категория"}

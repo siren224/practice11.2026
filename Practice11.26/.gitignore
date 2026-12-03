@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+.chrome-debug
+.chrome-debug*
+tmp_bookings.html
 
 # Editor directories and files
 .vscode/*

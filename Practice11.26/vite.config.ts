@@ -4,4 +4,14 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    watch: {
+      ignored: [
+        '**/.chrome-debug/**',
+        '**/.chrome-debug*/**',
+        '**/tmp_bookings.html',
+        '**/db.json5',
+      ],
+    },
+  },
 })
