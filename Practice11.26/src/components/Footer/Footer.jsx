@@ -17,7 +17,7 @@ const columns = [
     links: [
       { label: "Запись", to: "/booking" },
       { label: "Вход", to: "/login" },
-      { label: "Регистрция", to: "/login" },
+      { label: "Регистрация", to: "/login" },
     ],
   },
   {
@@ -25,7 +25,7 @@ const columns = [
     title: "Сервис",
     links: [
       { label: "Админ-панель", to: "/admin" },
-      { label: "Управление товарами", to: "/admin/services" },
+      { label: "Управление услугами", to: "/admin/services" },
       { label: "Категории", to: "/admin/categories" },
     ],
   },
@@ -33,49 +33,19 @@ const columns = [
 
 function Footer() {
   return (
-    <footer
-      className="border-t 
-        mt-16
-        border-line"
-    >
-      <div
-        className="max-w-6xl 
-                mx-auto 
-                px-4 py-12 
-                grid 
-                grid-cols-2 
-                md:grid-cols-4 
-                gap-8"
-      >
-        <div
-          className="col-span-2 
-                    md:col-span-1"
-        >
-          <div
-            className="flex 
-                        items-center 
-                        gap-3"
-          >
+    <footer className="border-t mt-16border-line">
+      <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="col-span-2 md:col-span-1">
+          <div className="flex items-center gap-3">
             <Brand name="MidNight Club" />
           </div>
-          <p
-            className="mt-4 
-                    text-sm 
-                    text-muted 
-                    max-w-xs"
-          >
+          <p className="mt-4 text-sm text-muted max-w-xs">
             MidNight Club, автосервис для легковых автомобилей.
           </p>
         </div>
         {columns.map((col) => (
           <div key={col.id}>
-            <h4
-              className="text-xs 
-                            uppercase 
-                            tracking-widest 
-                            text-muted 
-                            mb-4"
-            >
+            <h4 className="text-xs uppercase tracking-widest text-muted mb-4">
               {col.title}
             </h4>
             <ul className="space-y-2">
@@ -83,9 +53,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-muted 
-                                        hover:text-ink 
-                                        transition"
+                    className="text-muted hover:text-ink transition"
                   >
                     {link.label}
                   </Link>
@@ -97,18 +65,7 @@ function Footer() {
       </div>
 
       <div className="border-t">
-        <div
-          className="max-w-6xl 
-                    mx-auto 
-                    px-4 py-6 
-                    flex 
-                    flex-col 
-                    sm:flex-row 
-                    justify-between 
-                    gap-2 
-                    text-sm 
-                    text-muted"
-        >
+        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between gap-2 text-sm text-muted">
           <span></span>
           <span>React · Tailwind CSS · React Router</span>
         </div>

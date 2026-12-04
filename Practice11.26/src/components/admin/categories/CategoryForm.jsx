@@ -12,6 +12,8 @@ function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
     const value = name.trim();
 
     if (!value) return setError("Введите имя");
+    if (value.length < 2) return setError("Минимум 2 символа");
+    if (value.length > 40) return setError("Не длиннее 40 символов");
     if (takenNames.includes(value.toLocaleLowerCase()))
       return setError("Такая категория уже есть");
 
@@ -43,11 +45,7 @@ function CategoryForm({ initialName = "", takenNames, onSave, onCancel }) {
         {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
 
         <div className="mt-4 flex gap-2">
-          <Button
-            type="submit"
-            disabled={saving}
-            className="!py-2"
-          >
+          <Button type="submit" disabled={saving} className="!py-2">
             {saving ? "Сохраняю..." : "Сохранить"}
           </Button>
           <Button

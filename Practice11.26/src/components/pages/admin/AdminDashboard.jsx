@@ -4,7 +4,7 @@ import StatCard from "../../admin/dashboard/StatCard.jsx";
 import BarChart from "../../admin/dashboard/BarChart.jsx";
 import RecentBookings from "../../admin/dashboard/RecentBookings.jsx";
 import BookingStats from "../../admin/dashboard/BookingStats.jsx";
-import AvailabilityCard from "../../admin/dashboard/AvailabilityCard.jsx";
+import StatusRing from "../../admin/dashboard/StatusRing.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";
@@ -43,10 +43,7 @@ function AdminDashboard() {
   return (
     <div>
       <PageHeader eyebrow="Обзор" title="Панель управления">
-        <Link
-          to="/admin/services/new"
-          className={buttonClass()}
-        >
+        <Link to="/admin/services/new" className={buttonClass()}>
           Добавить услугу
         </Link>
       </PageHeader>
@@ -79,7 +76,7 @@ function AdminDashboard() {
         <>
           <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
             <BarChart title="Услуги по категориям" data={chartData} />
-            <AvailabilityCard available={availableCount} busy={busyCount} />
+            <StatusRing bookings={bookings} />
           </div>
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">

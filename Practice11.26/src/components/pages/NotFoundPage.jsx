@@ -1,5 +1,5 @@
 function NotFoundPage() {
-  return <h1>Страница не найлдена 404</h1>;
+  return <h1>Страница не найдена 404</h1>;
 }
 
 export default NotFoundPage;
