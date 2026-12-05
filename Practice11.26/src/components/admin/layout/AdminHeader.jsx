@@ -15,7 +15,7 @@ function AdminHeader({ onMenu }) {
           <Menu className="h-5 w-5" />
         </button>
         <Brand name="MidNight Club" />
-        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted">
+        <span className="hidden rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted sm:inline">
           Админ
         </span>
       </div>

@@ -1,24 +1,66 @@
 import { Link } from "react-router-dom";
-import { Wrench, Tags, CalendarCheck, Users } from "lucide-react";
+import {
+  Wallet,
+  Hourglass,
+  ClipboardList,
+  TrendingUp,
+  Wrench,
+  Tags,
+  CalendarCheck,
+  Users,
+} from "lucide-react";
 import StatCard from "../../admin/dashboard/StatCard.jsx";
+import StatusRing from "../../admin/dashboard/StatusRing.jsx";
 import BarChart from "../../admin/dashboard/BarChart.jsx";
 import RecentBookings from "../../admin/dashboard/RecentBookings.jsx";
-import BookingStats from "../../admin/dashboard/BookingStats.jsx";
-import StatusRing from "../../admin/dashboard/StatusRing.jsx";
+import CatalogCard from "../../admin/dashboard/CatalogCard.jsx";
 import { useServices } from "../../../hooks/useServices.js";
 import { useCategories } from "../../../hooks/useCategories.js";
 import { useBookings } from "../../../hooks/useBookings.js";
 import PageHeader from "../../ui/PageHeader.jsx";
+import ErrorMessage from "../../ui/ErrorMessage.jsx";
 import { buttonClass } from "../../ui/Button.jsx";
+import { formatPrice } from "../../../utils/format.js";
 
 function AdminDashboard() {
-  const { services, loading: sLoading, error: sError } = useServices();
-  const { categories, loading: cLoading } = useCategories();
-  const { bookings, loading: bLoading, error: bError } = useBookings();
+  const {
+    services,
+    loading: sLoading,
+    error: sError,
+    reload: reloadServices,
+  } = useServices();
+  const {
+    categories,
+    loading: cLoading,
+    error: cError,
+    reload: reloadCategories,
+  } = useCategories();
+  const {
+    bookings,
+    loading: bLoading,
+    error: bError,
+    reload: reloadBookings,
+  } = useBookings();
 
   const loading = sLoading || cLoading || bLoading;
-  const error = sError || bError;
-  const show = (value) => (loading || error ? "-" : value);
+  const error = sError || cError || bError;
+  const ready = !loading && !error;
+  const show = (value) => (ready ? value : "-");
+  const retry = () => {
+    reloadServices();
+    reloadCategories();
+    reloadBookings();
+  };
+
+  const priceOf = (b) => services.find((s) => s.id === b.serviceId)?.price ?? 0;
+  const sum = (list) => list.reduce((total, b) => total + priceOf(b), 0);
+
+  const total = services.length;
+  const done = bookings.filter((b) => b.status === "done");
+  const active = bookings.filter((b) => b.status !== "done");
+  const newCount = bookings.filter((b) => b.status === "new").length;
+  const revenue = sum(done);
+  const expected = sum(active);
 
   const chartData = categories
     .map((c) => ({
@@ -26,19 +68,6 @@ function AdminDashboard() {
       value: services.filter((s) => s.category === c.name).length,
     }))
     .sort((a, b) => b.value - a.value);
-
-  const total = services.length;
-  const categoriesCount = new Set(services.map((s) => s.category)).size;
-  const availableCount = services.filter((s) => s.available).length;
-  const busyCount = total - availableCount;
-  const avgPrice = total
-    ? Math.round(services.reduce((sum, s) => sum + s.price, 0) / total)
-    : 0;
-  const priceOf = (b) => services.find((s) => s.id === b.serviceId)?.price ?? 0;
-  const sum = (list) => list.reduce((total, b) => total + priceOf(b), 0);
-
-  const revenue = sum(bookings.filter((b) => b.status === "done"));
-  const expected = sum(bookings.filter((b) => b.status !== "done"));
 
   return (
     <div>
@@ -48,46 +77,55 @@ function AdminDashboard() {
         </Link>
       </PageHeader>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Всего услуг"
-          value={show(total)}
-          icon={Wrench}
           accent
+          icon={Wallet}
+          label="Выручка"
+          value={show(formatPrice(revenue))}
+          hint={ready ? `Выполнено записей: ${done.length}` : ""}
         />
         <StatCard
-          label="Категорий"
-          value={show(categories.length)}
-          icon={Tags}
+          icon={Hourglass}
+          label="Ожидается"
+          value={show(formatPrice(expected))}
+          hint={ready ? `Записей в работе: ${active.length}` : ""}
         />
+        <StatCard label="Всего услуг" value={show(total)} icon={Wrench} />
         <StatCard
-          label="Доступно для записи"
-          value={show(availableCount)}
-          hint={`из ${show(total)}`}
-          icon={CalendarCheck}
-        />
-        <StatCard
-          label="Нет свободных мест"
-          value={show(busyCount)}
-          icon={Users}
+          icon={TrendingUp}
+          label="Свободных услууг"
+          value={show(formatPrice())}
+          hint={ready ? `Услуг в каталоге: ${services.length}` : ""}
         />
       </div>
-      {!loading && !error && (
-        <>
-          <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
+
+      {error && (
+        <div className="mt-6">
+          <ErrorMessage
+            title="Не удалось загрузить данные"
+            message={error}
+            onRetry={retry}
+          />
+        </div>
+      )}
+
+      {ready && (
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-6">
+          <div className="lg:col-span-4">
             <BarChart title="Услуги по категориям" data={chartData} />
+          </div>
+          <div className="lg:col-span-2">
             <StatusRing bookings={bookings} />
           </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
+          <div className="lg:col-span-4">
             <RecentBookings bookings={bookings} services={services} />
-            <BookingStats
-              bookings={bookings}
-              revenue={revenue}
-              expected={expected}
-            />
           </div>
-        </>
+          <div className="lg:col-span-2">
+            <CatalogCard services={services} />
+          </div>
+        </div>
       )}
     </div>
   );

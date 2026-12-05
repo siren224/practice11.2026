@@ -33,7 +33,7 @@ const columns = [
 
 function Footer() {
   return (
-    <footer className="border-t mt-16border-line">
+    <footer className="border-t mt-16 border-line">
       <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-3">

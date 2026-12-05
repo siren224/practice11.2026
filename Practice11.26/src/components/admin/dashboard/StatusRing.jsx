@@ -3,7 +3,7 @@ import Card from "../../ui/Card.jsx";
 
 function StatusRing({ bookings }) {
   const total = bookings.length;
-  const items = Object.entries(statuses).map(([Key, st]) => ({
+  const items = Object.entries(statuses).map(([key, st]) => ({
     label: st.label,
     color: st.color,
     count: bookings.filter((b) => b.status === key).length,
