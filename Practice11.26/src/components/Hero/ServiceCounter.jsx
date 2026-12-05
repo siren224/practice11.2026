@@ -1,6 +1,9 @@
+import { Link } from "react-router-dom";
+
 function ServiceCounter({ count }) {
   return (
-    <div
+    <Link
+      to="/catalog"
       className="absolute 
             -bottom-4 
             left-5 
@@ -8,7 +11,9 @@ function ServiceCounter({ count }) {
             border border-line 
             bg-surface 
             px-4 py-3 
-            shadow-sm"
+            shadow-sm
+            transition
+            hover:bg-surface-2"
     >
       <p className="text-xs text-muted">Услуг в каталоге</p>
 
@@ -19,9 +24,9 @@ function ServiceCounter({ count }) {
                 font-medium 
                 text-ink"
       >
-        {count}
+        {count ?? "—"}
       </span>
-    </div>
+    </Link>
   );
 }
 

@@ -4,9 +4,9 @@ function ErrorMessage({
   onRetry,
 }) {
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-red-200 bg-red-50 p-6 text-center dark:bg-red-950/40 dark:text-red-300">
-      <p className="font-medium text-red-700">{title}</p>
-      <p className="mt-1 text-sm text-red-600">{message}</p>
+    <div className="mx-auto max-w-md rounded-2xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-500/30 dark:bg-red-950/40">
+      <p className="font-medium text-red-700 dark:text-red-300">{title}</p>
+      <p className="mt-1 text-sm text-red-600 dark:text-red-400">{message}</p>
       {onRetry && (
         <button
           onClick={onRetry}

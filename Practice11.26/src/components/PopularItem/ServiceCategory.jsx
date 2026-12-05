@@ -1,10 +1,11 @@
 import { ImageOff } from "lucide-react";
+import { Link } from "react-router-dom";
 
-function ServiceCategory({ id, image, name }) {
+function ServiceCategory({ image, name, to }) {
   return (
-    <div
-      key={id}
-      className="group
+    <Link
+      to={to}
+      className="group block
         rounded-xl
         border
         bg-surface 
@@ -36,7 +37,7 @@ function ServiceCategory({ id, image, name }) {
         <span>{name}</span>
         <span>→</span>
       </div>
-    </div>
+    </Link>
   );
 }
 

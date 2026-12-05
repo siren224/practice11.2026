@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const defaultFilters = {
   category: "all",
@@ -32,6 +33,19 @@ function loadFilters() {
 
 export function useCatalogFilters(services) {
   const [filters, setFilters] = useState(loadFilters);
+  const [params, setParams] = useSearchParams();
+
+  // Пришли со ссылки (?category=… или ?search=…): применяем и чистим адрес
+  useEffect(() => {
+    if (!params.has("category") && !params.has("search")) return;
+    setFilters((f) => ({
+      ...defaultFilters,
+      sort: f.sort,
+      category: params.get("category") ?? "all",
+      search: params.get("search") ?? "",
+    }));
+    setParams({}, { replace: true });
+  }, [params, setParams]);
 
   useEffect(() => {
     localStorage.setItem("catalogFilters", JSON.stringify(filters));

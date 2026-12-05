@@ -1,14 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Wallet,
-  Hourglass,
-  ClipboardList,
-  TrendingUp,
-  Wrench,
-  Tags,
-  CalendarCheck,
-  Users,
-} from "lucide-react";
+import { Wallet, Hourglass, ClipboardList, Wrench } from "lucide-react";
 import StatCard from "../../admin/dashboard/StatCard.jsx";
 import StatusRing from "../../admin/dashboard/StatusRing.jsx";
 import BarChart from "../../admin/dashboard/BarChart.jsx";
@@ -55,12 +46,12 @@ function AdminDashboard() {
   const priceOf = (b) => services.find((s) => s.id === b.serviceId)?.price ?? 0;
   const sum = (list) => list.reduce((total, b) => total + priceOf(b), 0);
 
-  const total = services.length;
   const done = bookings.filter((b) => b.status === "done");
   const active = bookings.filter((b) => b.status !== "done");
   const newCount = bookings.filter((b) => b.status === "new").length;
   const revenue = sum(done);
   const expected = sum(active);
+  const availableCount = services.filter((s) => s.available).length;
 
   const chartData = categories
     .map((c) => ({
@@ -91,12 +82,17 @@ function AdminDashboard() {
           value={show(formatPrice(expected))}
           hint={ready ? `Записей в работе: ${active.length}` : ""}
         />
-        <StatCard label="Всего услуг" value={show(total)} icon={Wrench} />
         <StatCard
-          icon={TrendingUp}
-          label="Свободных услууг"
-          value={show(formatPrice())}
-          hint={ready ? `Услуг в каталоге: ${services.length}` : ""}
+          icon={ClipboardList}
+          label="Всего записей"
+          value={show(bookings.length)}
+          hint={ready ? `Ждут подтверждения: ${newCount}` : ""}
+        />
+        <StatCard
+          icon={Wrench}
+          label="Всего услуг"
+          value={show(services.length)}
+          hint={ready ? `Доступно для записи: ${availableCount}` : ""}
         />
       </div>
 

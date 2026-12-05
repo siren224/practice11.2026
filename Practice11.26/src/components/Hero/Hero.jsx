@@ -2,7 +2,7 @@ import HeroContent from "./HeroContent.jsx";
 import HeroMedia from "./HeroMedia.jsx";
 import heroImage from "../../assets/MidNight.png";
 
-function Hero() {
+function Hero({ count }) {
   return (
     <section className="bg-page">
       <div
@@ -21,7 +21,7 @@ function Hero() {
           description="EST. 1999 · JAPANESE AUTOMOTIVE CULTURE"
         />
 
-        <HeroMedia image={heroImage} serviceCount={12} />
+        <HeroMedia image={heroImage} serviceCount={count} />
       </div>
     </section>
   );

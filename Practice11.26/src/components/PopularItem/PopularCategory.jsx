@@ -5,24 +5,28 @@ const category = [
   {
     id: 1,
     name: "Двигатель и тюнинг",
+    category: "Двигатель",
     image:
       "https://i.pinimg.com/736x/a0/a0/9f/a0a09fc697d16c94fac49234dcc11158.jpg",
   },
   {
     id: 2,
     name: "Колёса и шины",
+    category: "Колёса",
     image:
       "https://i.pinimg.com/736x/cb/fd/f1/cbfdf1d58b93afc81bfc38bbef3877b3.jpg",
   },
   {
     id: 3,
     name: "Электроника и диагностика",
+    category: "Электроника",
     image:
       "https://i.pinimg.com/736x/da/0c/ba/da0cbaed77d7d0949481aa4134401d2a.jpg",
   },
   {
     id: 4,
     name: "Экстерьер и дизайн",
+    category: "Экстерьер",
     image:
       "https://i.pinimg.com/736x/e7/49/40/e749403fd30be7f8c72f19e53196489a.jpg",
   },
@@ -77,6 +81,7 @@ function PopularCategory() {
             key={category.id}
             name={category.name}
             image={category.image}
+            to={`/catalog?category=${encodeURIComponent(category.category)}`}
           />
         ))}
       </div>

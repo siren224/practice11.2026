@@ -55,7 +55,7 @@ function Header() {
         </div>
         {open && (
           <div className="md:hidden mt-4 flex flex-col gap-3 pb-2">
-            <Search />
+            <Search onDone={close} />
             <Navigation vertical onNavigate={close} />
             <NavItem
               label="Админ-панель"
